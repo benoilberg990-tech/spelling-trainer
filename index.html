@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spelling trainer</title>
+<title>SATs trainer</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#3346d3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Spelling">
+<meta name="apple-mobile-web-app-title" content="SATs">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,10 +22,14 @@
 html,body{height:100%}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Lexend,system-ui,-apple-system,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--org);outline-offset:2px}
 h1,h2,h3{line-height:1.1;margin:0;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
 
+<style>
 #top{background:var(--blue);color:#fff;padding:20px max(16px,4vw) 22px}
 #top[hidden]{display:none}
 #top .in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
@@ -41,7 +45,10 @@ h1,h2,h3{line-height:1.1;margin:0;font-weight:700}
 .lvl strong{color:#fff}
 .lvl .bar{flex:1 1 160px;height:12px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
 .lvl .bar i{display:block;height:100%;background:var(--org);border-radius:99px}
+</style>
+<header id="top"></header>
 
+<style>
 main{max-width:880px;margin:0 auto;padding:20px max(16px,4vw) 40px}
 .card{border:1.5px solid var(--line);border-radius:22px;padding:20px 22px;margin-bottom:16px;background:#fff}
 .card h2{font-size:22px}
@@ -73,7 +80,10 @@ main{max-width:880px;margin:0 auto;padding:20px max(16px,4vw) 40px}
 .gate.hold i{width:100%;transition:width 1.2s linear}
 .gate span{position:relative}
 @media(max-width:520px){.pat{grid-template-columns:minmax(0,1fr) auto}.pat .pbar{display:none}}
+</style>
+<main id="app"></main>
 
+<style>
 .run{display:flex;flex-direction:column;min-height:calc(100vh - 60px);min-height:calc(100dvh - 60px)}
 .rt{display:flex;align-items:center;gap:12px}
 .x{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:24px;line-height:1}
@@ -82,7 +92,6 @@ main{max-width:880px;margin:0 auto;padding:20px max(16px,4vw) 40px}
 .pts{font-weight:700;color:var(--org);white-space:nowrap;font-size:18px}
 .num{font-size:15px;color:var(--mut);margin:12px 0 0}
 .ban{background:#fff0d4;color:#6b4000;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:16px}
-.ban .lk{color:#6b4000;min-height:0;padding:0}
 .say{margin-top:12px;border-radius:24px;background:var(--soft);padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
 .play{width:78px;height:78px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 #2433a8}
 .play:active{transform:translateY(3px);box-shadow:0 3px 0 #2433a8}
@@ -119,7 +128,9 @@ main{max-width:880px;margin:0 auto;padding:20px max(16px,4vw) 40px}
 .rule .tip{margin:8px 0 0;font-weight:600;color:var(--ink)}
 .copyw{text-align:center;font-size:clamp(32px,5.2vw,48px);font-weight:600;letter-spacing:.05em;margin-top:14px;overflow-wrap:anywhere}
 .copyl{text-align:center;color:var(--mut);margin:12px 0 0;font-size:16px}
+</style>
 
+<style>
 .endv{text-align:center;padding-top:10px}
 .score{font-size:clamp(64px,12vw,104px);font-weight:700;color:var(--blue);line-height:1;margin:10px 0 4px}
 .endv h2{font-size:clamp(26px,3.6vw,34px)}
@@ -152,25 +163,430 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 .tb{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px;padding:6px 0}
 .tb .pbar{height:14px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:13px}}
-#ov{position:fixed;inset:0;background:rgba(20,26,51,.55);display:grid;place-items:center;padding:20px;z-index:10;overflow-y:auto}
+.hero2{background:var(--ink);color:#fff;border:0;margin:0}
+.hero2 p{color:#c7cbe0}.hero2 .lk{color:#aebaff;margin-left:14px}.hero2 .go{margin-top:14px}
+.mq{margin-top:14px;border-radius:24px;background:var(--soft);padding:26px 20px;text-align:center;font-size:clamp(34px,5.5vw,54px);font-weight:600;overflow-wrap:anywhere}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.05;margin:0 .08em}
+.fr span:first-child{border-bottom:.08em solid currentColor;padding:0 .12em}
+.col{font:600 21px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);display:inline-block;padding:10px 16px;border-radius:12px;margin:8px 0;overflow-x:auto;max-width:100%}
+.steps2 p,.steps2 li{margin:6px 0}.steps2 ol{padding-left:22px;margin:6px 0}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:460px;width:100%;margin:auto auto 0;padding-top:10px}
+.kp .k{max-width:none}
+.slip{background:#fff;border:2px solid var(--org);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:16px}
+#rtxt{width:100%;height:240px;margin-top:10px;font:14px/1.45 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px;color:var(--ink)}
+#ov{position:fixed;inset:0;background:rgba(20,26,51,.55);display:grid;place-items:center;padding:20px;z-index:10}
 #ov[hidden]{display:none}
 #ov .box{background:#fff;border-radius:24px;padding:26px;max-width:440px;width:100%;text-align:center}
 #ov h2{font-size:24px}
 #ov p{color:var(--mut)}
 #ov .acts{justify-content:center;flex-wrap:wrap}
-#ov form{display:grid;gap:8px;margin-top:8px;text-align:left}
-#ov input{font:inherit;font-size:24px;min-height:56px;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;text-align:center;color:var(--ink)}
-#ov input[type=file]{font-size:15px;min-height:0;border:0;padding:4px 0;text-align:left}
-#ov textarea{font:13px/1.4 ui-monospace,Menlo,monospace;min-height:96px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;color:var(--ink);resize:vertical}
-#ov .err{text-align:center}
 </style>
-</head>
-<body>
-<header id="top"></header>
-<main id="app"></main>
 <div id="ov" hidden role="dialog" aria-modal="true"></div>
 <p id="live" class="note" aria-live="polite" style="position:absolute;left:-9999px"></p>
-<script src="words.js"></script>
-<script src="app.js"></script>
+
+<script>
+{
+const RAW="#ce|Soft c (ce, ci, cy)|When c comes just before e, i or y, it usually makes a soft 's' sound, like in cemetery and certificate. If you can hear 's' but the word looks odd with an s, try c.\nsacrifice|The knight had to _ his treasure to save the village.|sacri + fice: the soft c says 's'.\ncemetery|Flowers had been laid on the graves in the old _.|Three e's and no a: c-e-m-e-t-e-r-y.\nhindrance|The heavy rain was a _ to the builders.|hinder loses its e: hindrance, not hinderance.\ncelebrate|We will _ Gran's birthday with a picnic.|\ncertificate|Mia got a _ for swimming fifty metres.|\nnuisance|The barking dog next door is a real _.|There's a u-i after the n: n-u-i-sance.\nDecember|Christmas Day is on the twenty-fifth of _.|Months always start with a capital letter.\nnecessary|It is _ to wear a helmet when you ride your bike.|One collar and two sleeves: one c, two s's.\nprejudice|Judging people by how they look is a kind of _.|pre + judice: there's no d before the j.\ndeceased|The museum's paintings once belonged to a collector who is now _.|\ncentre|We met in the _ of the park.|British spelling ends -tre.\ncycle|I _ to school when it is sunny.|\ncircus|The _ came to town with jugglers and acrobats.|\nexcellent|Your story was _ - well done!|ex + cell + ent: two l's.\n#ph|ph says f|The 'f' sound is sometimes spelled ph. Lots of these words come from Greek, like phone (sound), photo (light) and graph (writing).\nalphabet|There are twenty-six letters in the _.|\nelephant|The _ sprayed water with its trunk.|\nsphere|A football is the shape of a _.|\npamphlet|We picked up a _ about the castle at the entrance.|\ngraph|We drew a bar _ to show our favourite fruits.|\ndolphin|A _ leapt out of the waves beside the boat.|\nphysical|Running and swimming are both _ activities.|ph at the start and y in the middle: p-h-y-s-i-c-a-l.\nphoto|Dad took a _ of us on the beach.|\nphone|My aunt rang us on the _ last night.|\npheasant|A _ strutted across the farmer's field.|ph + ea: ph-ea-sant.\nparagraph|Start a new _ when the time changes in your story.|\nmicrophone|The singer held the _ close to her mouth.|\n#cious|-cious and -tious|Both endings sound like 'shus'. If the root word ends in -ce, use -cious: vice becomes vicious, grace becomes gracious, space becomes spacious. Otherwise it is often -tious, like ambitious and cautious.\nvicious|The guard dog gave a _ growl.|vice + ous = vicious.\nprecious|The crown was covered in _ jewels.|\nconscious|After the fall, he was still _ and talking.|con + scious: there's an s before the c.\ndelicious|The chocolate cake was absolutely _.|\nsuspicious|The detective was _ of the man in the long coat.|\nspacious|The new classroom is bright and _.|space + ous = spacious.\ngracious|The queen gave a _ wave to the crowd.|grace + ous = gracious.\nambitious|Building a tree house in one day was an _ plan.|ambition + ous: keeps the t.\ncautious|Be _ when you cross the busy road.|caution + ous: keeps the t.\nnutritious|Fruit and vegetables are _ foods.|nutrition + ous: keeps the t.\ninfectious|Her laugh was so _ that we all started giggling.|infection + ous: keeps the t.\nfictitious|The story is set in a _ town that does not really exist.|fiction + ous: keeps the t.\n#cial|-cial and -tial|Both endings sound like 'shul'. Use -cial after a vowel (official, special, social) and -tial after a consonant (partial, essential). Learn the odd ones out: initial and financial.\nofficial|The race was started by an _ with a whistle.|After the vowel i, so -cial.\nspecial|Today is a _ day because it is my birthday.|After the vowel e, so -cial.\nsocial|Bees are _ insects that live together in a hive.|\nartificial|The football pitch is made of _ grass.|\ncrucial|Practice is _ if you want to get better at the piano.|\npartial|There was a _ eclipse, so only some of the sun was hidden.|After the consonant r, so -tial.\nessential|Water is _ for all living things.|After the consonant n, so -tial.\nconfidential|The spy kept the secret message _.|\nsubstantial|The team made a _ improvement this season.|\npotential|Coach says Sam has the _ to be a great goalkeeper.|\ninitial|My _ idea was to write a poem, but I changed my mind.|Odd one out: -tial after a vowel.\nfinancial|The bank gives _ advice to its customers.|Odd one out: -cial after n.\n#ant|-ant/-ance and -ent/-ence|These endings sound alike, so think of a related word. If it ends in -ation, use -ant or -ance: hesitation gives hesitant, observation gives observant. After a soft c, a soft g or qu, use -ent or -ence: innocent, intelligent, frequent.\nobservant|An _ birdwatcher spotted the rare owl.|observation, so -ant.\nhesitant|The puppy was _ about jumping into the water.|hesitation, so -ant.\ntolerant|Our teacher is very _ of noise during art.|toleration, so -ant.\nexpectant|The _ crowd waited for the fireworks to begin.|expectation, so -ant.\ntolerance|Camels have a high _ for heat.|toleration, so -ance.\nsubstance|Honey is a sticky, golden _.|\ninnocent|The judge decided the man was _.|After a soft c, so -ent.\ndecent|We had a _ view of the stage from our seats.|After a soft c, so -ent.\nfrequent|There are _ buses into town on Saturdays.|After qu, so -ent.\nconfident|Leah felt _ before her piano exam.|\nconfidence|Practising every day gave him lots of _.|\nindependent|My older sister is very _ and likes to do things herself.|\nobedient|The _ dog sat as soon as it was told.|\nintelligent|Crows are very _ birds.|After a soft g, so -ent.\n#able|-able and -ible|If you can hear a whole word before the ending, it's usually -able: depend gives dependable, comfort gives comfortable. If what's left isn't a whole word, it's usually -ible: possible, horrible, visible. Keep the e after a soft c or g: noticeable, changeable.\ndependable|Our old car is slow but _.|depend is a whole word, so -able.\ncomfortable|This sofa is really _.|comfort is a whole word, so -able.\nreasonable|It is _ to ask for help when you are stuck.|\nenjoyable|We had an _ day at the zoo.|\nnoticeable|The scratch on the table is hardly _.|notice keeps its e so the c stays soft.\nchangeable|The weather in spring can be very _.|change keeps its e so the g stays soft.\nadorable|The baby rabbits are _.|adore drops its e: adorable.\nconsiderable|The castle walls were a _ height.|\npossible|Is it _ to run a mile in five minutes?|'poss' isn't a word, so -ible.\nhorrible|The medicine had a _ taste.|\nterrible|There was a _ storm last night.|\nvisible|The lighthouse was _ from miles away.|\nincredible|The magician's trick was _.|\nsensible|Wearing a coat in the snow is a _ idea.|\n#fer|Adding endings to -fer words|When you add an ending to a word that ends in -fer, double the r if the 'fer' part is still said strongly: referring, preferred, transferred. If the strong part moves, keep one r: reference, preference. If 'fer' was never strong, as in offer, keep one r: offered.\nreferring|The teacher was _ to the map on the wall.|re-FER-ring: 'fer' is strong, so double r.\nreferred|The doctor _ Gran to the hospital for a check-up.|\npreferred|Of all the flavours, I _ strawberry.|\ntransferring|We are _ the tadpoles to a bigger tank.|\ntransferred|The new boy _ from a school in Leeds.|\nreference|Use a dictionary for _ when you are unsure.|REF-er-ence: the strong part moved, so one r.\npreference|My _ is for books over films.|PREF-er-ence: one r.\nreferee|The _ blew the whistle for a penalty.|ref-er-EE: one r.\noffered|Gran _ us a slice of her famous cake.|OF-fer: 'fer' was never strong, so one r.\nsuffering|The plant was _ because nobody had watered it.|SUF-fer: one r.\n#ei|ie and ei|Use i before e, except after c, when the sound is 'ee': believe and field, but receive and ceiling. Learn the odd ones out: seize and protein.\nreceive|Did you _ my letter?|After c, so ei.\nceiling|A spider was hanging from the _.|After c, so ei.\ndeceive|The fox tried to _ the crow.|\nperceive|Owls can _ tiny movements in the dark.|\nreceipt|Keep the _ in case the shoes don't fit.|ei after c, and a silent p.\nachieve|If you practise, you will _ your goal.|No c before it, so ie.\nbelieve|I _ you can do it.|\nfield|The cows are in the _ by the river.|\nshield|The knight raised his _.|\nseize|The goalkeeper leapt to _ the ball.|Odd one out: ei with no c.\nprotein|Eggs and beans are full of _.|Odd one out: ei with no c.\n#ough|ough words|The letters ough can make lots of different sounds: 'or' in bought, 'uff' in rough, 'off' in cough, 'oh' in though, 'oo' in through and 'ow' in plough. Learn them in sound families.\nbought|Mum _ a new kettle yesterday.|'or' sound.\nthought|I _ the film was brilliant.|\nbrought|Ava _ her guinea pig to school.|\nfought|The two knights _ with swords.|\nrough|The sea was too _ for swimming.|'uff' sound.\ntough|The steak was so _ I couldn't cut it.|\nenough|Have we got _ chairs for everyone?|\ncough|He had a bad _ and a sore throat.|'off' sound.\nthough|It was cold, even _ the sun was shining.|'oh' sound.\nalthough|_ it was late, we stayed up to see the stars.|all + though, with one l.\nthrough|The train went _ a long, dark tunnel.|'oo' sound.\nthorough|The dentist gave my teeth a _ check.|tho + rough.\nplough|The farmer used a _ to turn over the soil.|'ow' sound.\ndough|We kneaded the _ to make bread.|\n#silent|Silent letters|Some words have letters you can't hear. Say them in a 'spelling voice' to help you remember: k-night, is-land, lam-b, dou-b-t, solem-n.\ndoubt|There is no _ that she is the fastest runner.|Silent b.\nisland|We took a boat to a tiny _.|Silent s: is-land.\nlamb|The _ stayed close to its mother.|Silent b.\nsolemn|Everyone was quiet during the _ ceremony.|Silent n.\nthistle|I pricked my finger on a _.|Silent t.\nknight|The _ rode his horse into battle.|Silent k and gh.\nknowledge|Reading helps to build your _.|know + ledge.\nwrestle|The two bear cubs began to _ in the grass.|Silent w and t.\nautumn|Leaves fall from the trees in _.|Silent n.\nrhubarb|Grandad grows _ in his garden.|Silent h after the r.\ncolumn|Write your answers in the first _.|Silent n.\nanswer|Put your hand up if you know the _.|Silent w.\n#homo|Homophones|Homophones sound the same but have different spellings and meanings, so listen to the sentence to work out which one you need. Tip: practice and advice are things (nouns); practise and advise are doing words (verbs).\nadvice|The coach gave me some useful _.|A thing (noun), so -ice.\nadvise|I would _ you to take an umbrella.|A doing word (verb), so -ise.\npractice|Football _ is on Tuesday after school.|A thing (noun), so -ice.\npractise|I need to _ my times tables.|A doing word (verb), so -ise.\neffect|The medicine had a good _ on her cough.|An effect is the result.\naffect|Too little sleep can _ how well you think.|To affect is the action.\nstationery|Pens, pencils and rulers are all _.|e for envelope: stationery is paper and pens.\nstationary|The traffic was _ for an hour because of the accident.|a for a car that's parked: stationary means not moving.\nwhose|_ coat is this on the floor?|Asks who something belongs to.\nwho's|_ coming to the park with us?|Short for 'who is', so it needs an apostrophe.\nguest|Our _ stayed for three nights.|\naloud|Please read the poem _ to the class.|Out loud, so aloud.\nallowed|We are not _ to run in the corridor.|allow + ed.\ndessert|For _ we had apple crumble and custard.|Two s's because you'd like seconds.\ndesert|Camels can walk for days across the hot _.|\n#shun|'shun' endings: -tion, -sion, -ssion, -cian|Most 'shun' words end -tion: action, invention. Use -ssion when the root word ends in ss or mit: express gives expression, permit gives permission. Use -sion after d, de or se: extend gives extension, decide gives decision. Use -cian for jobs from words ending in c: music gives musician.\ninvention|The telephone was an amazing _.|invent + ion.\naction|The film was full of _ and car chases.|\nhesitation|She answered without any _.|hesitate + ion: -tion.\nexpression|He had a puzzled _ on his face.|express ends in ss, so -ssion.\ndiscussion|We had a class _ about plastic in the sea.|discuss ends in ss, so -ssion.\npermission|You need _ to leave the classroom.|permit ends in mit, so -ssion.\nextension|Our neighbours are building an _ on their house.|extend ends in d, so -sion.\ncomprehension|We did a reading _ about volcanoes.|comprehend ends in d, so -sion.\ndecision|Choosing a puppy was a hard _.|decide ends in de, so -sion.\nconfusion|There was _ about which bus to catch.|confuse ends in se, so -sion.\ntelevision|We watched a nature programme on the _.|\nmusician|The _ played the violin beautifully.|music ends in c, so -cian.\nelectrician|An _ came to fix the lights.|electric ends in c, so -cian.\nmagician|The _ pulled a rabbit out of a hat.|magic ends in c, so -cian.\n#pre|Prefixes and double letters|When you add a prefix, don't change the root word, even if that makes a double letter: mis + spell = misspell, un + necessary = unnecessary, il + legal = illegal. Use il- before l, im- before m or p, and ir- before r.\nmisspell|It is easy to _ long words.|mis + spell: double s.\nunnecessary|It is _ to shout - I can hear you!|un + necessary: double n.\nillegal|It is _ to drive without a licence.|il + legal: double l.\nillegible|His handwriting was so messy it was _.|il + legible: double l.\nirregular|The shape had sides of _ lengths.|ir + regular: double r.\nirresponsible|Leaving the gate open was _.|ir + responsible: double r.\nimmature|The puppy was too _ to be left alone.|im + mature: double m.\nimpossible|It is _ to lick your own elbow.|im before p.\ndisappear|The magician made the coin _.|dis + appear: one s, two p's.\ndisappoint|I don't want to _ my team.|dis + appoint: one s, two p's.\ndissatisfied|The customer was _ with the cold food.|dis + satisfied: double s.\n#ous|-ous endings|-ous means 'full of'. Often the root word doesn't change: poison gives poisonous, danger gives dangerous. If the root ends in -our, change it to -or: humour gives humorous. Keep the e after a soft g: courageous, outrageous.\npoisonous|Some mushrooms are _, so never eat wild ones.|poison + ous.\ndangerous|It is _ to play near the railway.|danger + ous.\nmountainous|Scotland has many _ areas.|mountain + ous.\nfamous|The _ footballer signed my shirt.|fame drops its e.\nhumorous|The book was full of _ stories that made me laugh.|humour loses its u: humorous.\nglamorous|The film star wore a _ dress.|glamour loses its u: glamorous.\ncourageous|The _ firefighter rescued the cat.|courage keeps its e so the g stays soft.\noutrageous|The price of the toy was _.|outrage keeps its e.\nenormous|The whale was _.|\njealous|My little brother was _ of my new bike.|\nserious|The doctor had a _ look on her face.|\nvarious|We tried _ flavours of ice cream.|vary: y changes to i.\ncurious|The _ kitten explored every cupboard.|\ntremendous|The crowd let out a _ cheer.|\n#ly|-ly and -ally|Usually just add -ly. If the word ends in y, change the y to i: happy gives happily. If it ends in -le, swap the e for y: gentle gives gently. If it ends in -ic, add -ally: basic gives basically. Odd one out: publicly.\nhappily|The children played _ in the sand.|happy: y changes to i.\nangrily|The goose honked _ at the dog.|angry: y changes to i.\ngently|Stroke the kitten _.|gentle: swap the e for y.\nsimply|The answer is _ to try again.|simple: swap the e for y.\nhumbly|The winner thanked everyone _.|humble: swap the e for y.\nbasically|The game is _ the same as tag.|basic: add -ally.\nfrantically|He searched _ for his lost keys.|frantic: add -ally.\ndramatically|The actor fell _ to the floor.|dramatic: add -ally.\naccidentally|I _ knocked over my drink.|accidental + ly.\nusually|I _ walk to school with my friends.|usual + ly: double l.\nfinally|We _ reached the top of the hill.|final + ly: double l.\npublicly|The mayor _ thanked the volunteers.|Odd one out: -ly, not -ally.\n#chA|Tricky words A to E (Year 5/6 list)|These words are on the official Year 5 and 6 list. They don't follow one simple rule, so learn the tricky part of each one. Look at the tip for each word.\naccommodate|The hotel can _ up to fifty guests.|Two c's and two m's.\naccompany|Will you _ me to the shop?|Two c's.\naccording|_ to the forecast, it will snow tomorrow.|Two c's.\naggressive|The goose became _ when we went near its nest.|Two g's and two s's.\namateur|He is an _ photographer who takes pictures for fun.|Ends -eur.\nancient|The museum has _ coins from Roman times.|-cient: the c says 'sh'.\napparent|It was _ that the dog had eaten the cake.|Two p's, then -ent.\nappreciate|I really _ your help.|Two p's.\nattached|A label was _ to the parcel.|Two t's, and no t before ch.\navailable|Tickets are _ from the box office.|avail + able.\naverage|The _ height of the class was 140 centimetres.|\nawkward|There was an _ silence after the joke.|Two w's: a-w-k-w-ard.\nbargain|The jacket was a _ at half price.|Ends -gain.\nbruise|I got a _ on my knee when I fell.|u-i-s-e.\ncategory|Which _ does a bat belong to: birds or mammals?|cat + e + gory.\ncommittee|The school council is a _ of pupils.|Double m, double t, double e.\ncommunicate|Whales _ using songs.|Two m's.\ncommunity|Our _ came together to clean up the park.|Two m's.\ncompetition|Ella won first prize in the art _.|\nconscience|My _ told me to own up.|con + science.\ncontroversy|There was a lot of _ about the new road.|contro + versy.\nconvenience|For _, we keep the keys by the door.|Ends -ience.\ncorrespond|I _ with a pen pal in France.|Two r's.\ncriticise|It is unkind to _ someone's drawing.|British spelling ends -ise.\ncuriosity|Her _ made her open the mysterious box.|curious loses its u: curiosity.\ndefinite|We need a _ answer by Friday.|There's 'finite' inside: de-finite.\ndesperate|The _ climbers waited for the rescue team.|desp-e-rate: there's 'rate' at the end.\ndetermined|She was _ to finish the race.|\ndevelop|Tadpoles _ into frogs.|No e at the end.\ndictionary|Look up the meaning in a _.|diction + ary.\ndisastrous|The camping trip was _ because of the flood.|disaster loses its e: disastrous.\nembarrass|Please don't _ me in front of my friends.|Two r's and two s's: really red, so shy.\nenvironment|We must look after the _.|There's iron in environment.\nequipped|The science lab is _ with microscopes.|Double p before -ed.\nespecially|I love fruit, _ strawberries.|especial + ly: double l.\nexaggerate|Don't _ - it wasn't that big!|Two g's.\nexistence|Do you believe in the _ of ghosts?|Ends -ence.\nexplanation|The teacher gave a clear _ of the rules.|explain loses its i: explanation.\n#chB|Tricky words F to Y (Year 5/6 list)|These words are on the official Year 5 and 6 list. They don't follow one simple rule, so learn the tricky part of each one. Look at the tip for each word.\nfamiliar|The song sounded _ to me.|famili + ar.\nforeign|Can you speak a _ language?|e before i, and a silent g.\nforty|There are _ children in the choir.|four loses its u: forty.\nfrequently|It rains _ in Manchester.|frequent + ly.\ngovernment|The _ makes the laws of the country.|govern + ment: don't miss the n.\nguarantee|The new watch comes with a two-year _.|g-u-a at the start.\nharass|Don't _ the cat while it is eating.|One r, two s's.\nidentity|The superhero kept his _ a secret.|\nimmediately|Come here _!|Two m's, then immediate + ly.\nindividual|Each _ in the team has a job.|\ninterfere|Please don't _ with my model.|inter + fere.\ninterrupt|It is rude to _ when someone is talking.|Two r's.\nlanguage|French is the main _ spoken in France.|u after the g.\nleisure|Swimming is my favourite _ activity.|e before i.\nlightning|We saw a flash of _ in the sky.|No e: not 'lightening'.\nmarvellous|We had a _ time at the seaside.|Two l's in British spelling.\nmischievous|The _ monkey stole a banana.|Ends -vous, not -vious.\nmuscle|Your heart is a _.|Silent c.\nneighbour|Our _ looks after our cat when we are away.|ei, gh and our.\noccupy|These puzzles will _ you on the long journey.|Two c's.\noccur|Storms often _ in winter.|Two c's, one r.\nopportunity|This trip is a great _ to see whales.|Two p's.\nparliament|Members of _ voted on the new law.|There's 'I am' inside: parl-i-a-ment.\npersuade|Can you _ Dad to let us have pizza?|per-su-ade.\nprivilege|It was a _ to meet the author.|No d: privi-lege.\nprofession|Teaching is a rewarding _.|One f, two s's.\nprogramme|My favourite TV _ is on tonight.|British spelling ends -mme.\npronunciation|Check the _ of the word in the dictionary.|pronounce loses an o: pronunciation.\nqueue|We waited in a long _ for the ride.|q-u-e-u-e.\nrecognise|I didn't _ you in your costume!|British spelling ends -ise.\nrecommend|Can you _ a good book?|One c, two m's.\nrelevant|Only include _ facts in your report.|\nrestaurant|We ate pizza at an Italian _.|rest + au + rant.\nrhyme|Can you think of a word that will _ with cat?|Silent h after the r.\nrhythm|Clap along to the _ of the music.|Rhythm Helps Your Two Hips Move.\nsecretary|The _ answered the phone at the office.|secret + ary.\nshoulder|The parrot sat on the pirate's _.|\nsignature|Write your _ at the bottom of the card.|sign + ature.\nsincerely|I am _ sorry for breaking the vase.|sincere keeps its e: sincerely.\nsoldier|The _ marched across the bridge.|Ends -dier.\nstomach|My _ was rumbling before lunch.|Ends -ach.\nsufficient|There is _ food for everyone.|Two f's, then -cient.\nsuggest|I _ we leave early to miss the traffic.|Two g's.\nsymbol|A heart is a _ of love.|y, not i.\nsystem|Our school has a new _ for lining up at lunchtime.|y, not i.\ntemperature|The nurse took my _.|tem-per-a-ture: don't miss the a.\ntwelfth|My brother is having his _ birthday party.|twelve becomes twelfth: f, t, h.\nvariety|The shop sells a _ of sweets.|\nvegetable|A carrot is a root _.|veg-e-table.\nvehicle|A bus is a large _.|Silent h.\nyacht|A _ sailed across the bay.|y-a-c-h-t.\n";
+const P=[],PI={},W={};
+{let c=null;for(const ln of RAW.trim().split('\n')){const a=ln.split('|');if(ln[0]==='#'){c={id:a[0].slice(1),n:a[1],rule:a[2],w:[]};P.push(c);PI[c.id]=c}else{W[a[0]]={k:a[0],s:a[1],tip:a[2]||'',p:c.id};c.w.push(a[0])}}}
+const SCHOOL=['sacrifice','cemetery','hindrance','celebrate','certificate','nuisance','December','necessary','prejudice','deceased','alphabet','elephant','sphere','pamphlet','graph','dolphin','physical','photo','phone','pheasant','according','profession','system','individual','familiar','awkward','neighbour','conscious','dictionary','recommend','committee','parliament','curiosity','apparent','soldier','especially','vegetable','lightning','guarantee'];
+const Y56=['cious','cial','ant','able','homo'];
+const IV=[0,1,3,7,14,30];
+const LV=[0,150,400,750,1200,1750,2400,3150,4000,5000,6200,7500];
+const LN=['Word Starter','Letter Spotter','Sound Seeker','Pattern Finder','Rule Learner','Spelling Scout','Word Detective','Spelling Ace','Word Wizard','Spelling Champion','Spelling Legend','SATs Superstar'];
+const $=s=>document.querySelector(s),app=$('#app'),topEl=$('#top'),ov=$('#ov');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dk(new Date());
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return dk(d)};
+const gapDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const nice=s=>{const d=pd(s);return d.getDate()+' '+MON[d.getMonth()]};
+const ICON={
+ flame:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c.8 3.8-3.2 5.5-3.2 9.2a3.2 3.2 0 0 0 6.4 0c0-1.3-.5-2.3-1.1-3.1 2.9 1.1 5 3.9 5 7.1A7.1 7.1 0 0 1 12 22.7a7.1 7.1 0 0 1-7.1-7.1c0-6 5.1-8.3 7.1-13.2z" fill="#ff8a3d"/><path d="M12 14.6c1.6 1.2 2.6 2.5 2.6 4a2.6 2.6 0 0 1-5.2 0c0-1.5 1-2.8 2.6-4z" fill="#ffd34d"/></svg>',
+ star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.4.9-4.7 4.6 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.7-4.6 6.4-.9z" fill="#ffd34d"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8l4.7 4V5.5l-4.7 4H4z"/><path d="M15.8 9a4.2 4.2 0 0 1 0 6M18.6 6.3a8 8 0 0 1 0 11.4"/></svg>'
+};
+
+/* ---------- saved progress ---------- */
+const KEY='spelling-trainer-v1';
+const fresh=()=>({v:1,name:'Joseph',updated:0,points:0,streak:0,best:0,last:'',days:{},wl:[],placed:false,tests:[],set:{voice:'device',fx:true,per:12},mt:{},mplaced:false,mtests:[],ml:{},er:[],mer:[]});
+let S=fresh(),M={};
+const ser=()=>Object.entries(M).map(([k,o])=>[k,o.b,o.d,o.r,o.w,o.lw||'',o.f||'']);
+function adopt(o){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.set=Object.assign(fresh().set,S.set||{});S.days=S.days||{};S.tests=S.tests||[];M={};for(const r of S.wl||[])if(W[r[0]])M[r[0]]={b:r[1],d:r[2],r:r[3],w:r[4],lw:r[5],f:r[6]};if(!Object.keys(S.ml||{}).length){S.ml={};for(const id in S.mt){const o=S.mt[id],n=o.r+o.w;S.ml[id]={L:n>=2&&o.r/n<.5?1:2,cs:0,c0:'',ws:0}}}}
+try{const l=localStorage.getItem(KEY);if(l)adopt(JSON.parse(l))}catch(e){}
+let ref=null,cloud=false,saving=false,dirty=false,pending=null;
+function trim(){const ks=Object.keys(S.days).sort();while(ks.length>150)delete S.days[ks.shift()];if(S.tests.length>40)S.tests=S.tests.slice(-40);if(S.mtests.length>40)S.mtests=S.mtests.slice(-40);if(S.er.length>200)S.er=S.er.slice(-200);if(S.mer.length>150)S.mer=S.mer.slice(-150)}
+function save(){S.updated=Date.now();trim();S.wl=ser();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+async function push(){if(!ref)return;if(saving){dirty=true;return}saving=true;try{await ref.set(JSON.parse(JSON.stringify(S)));cloud=true}catch(e){cloud=false}saving=false;if(dirty){dirty=false;push()}}
+let scr='home',R=null,T=null,kbOn=matchMedia('(pointer:coarse)').matches;
+const idle=()=>scr==='home'||scr==='parent';
+function maybeAdopt(){if(!pending)return;if((pending.updated||0)>(S.updated||0))adopt(pending);else push();pending=null}
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const u=await c.use('user');const d=await c.use('db');if(!u||!d)return;const id=await u.id();if(!id)return;const r=d.doc('data/users/'+id+'/spelling');const snap=await r.get();ref=r;
+ if(snap.exists){const o=snap.data();if((o.updated||0)>(S.updated||0)){if(idle()){adopt(o)}else pending=o}else if((S.updated||0)>(o.updated||0))push()}
+ else if(!(snap.metadata&&snap.metadata.fromCache)&&S.updated)push();
+ cloud=true;if(idle())render()}catch(e){ref=null}})();
+
+/* ---------- voice and sounds ---------- */
+const SS=window.speechSynthesis;let V=null,TT=null;
+function pickV(){if(!SS)return;try{const vs=SS.getVoices()||[];V=vs.find(v=>/en[-_]GB/i.test(v.lang)&&/daniel|serena|kate|arthur|martha|oliver|stephanie|google uk/i.test(v.name))||vs.find(v=>/en[-_]GB/i.test(v.lang))||null}catch(e){}}
+if(SS){pickV();try{SS.addEventListener('voiceschanged',pickV)}catch(e){}}
+(async()=>{try{if(window.claude&&window.claude.use)TT=await window.claude.use('tts')}catch(e){TT=null}})();
+function devSay(t,slow){if(!SS)return false;try{SS.cancel();const u=new SpeechSynthesisUtterance(t);if(V){u.voice=V;u.lang=V.lang}else u.lang='en-GB';u.rate=slow?.68:.9;SS.speak(u);return true}catch(e){return false}}
+function ttSay(t,slow){try{TT.speak(t,{rate:slow?.75:.95,language:'en'}).catch(()=>{})}catch(e){}}
+function say(t,slow){if(S.set.voice==='claude'&&TT){if(SS)try{SS.cancel()}catch(e){}return ttSay(t,slow)}if(V||!TT){if(devSay(t,slow))return}if(TT)return ttSay(t,slow);devSay(t,slow)}
+function hush(){if(SS)try{SS.cancel()}catch(e){}if(TT&&TT.stop)try{TT.stop()}catch(e){}}
+const full=w=>W[w].s.replace('_',w);
+const sayWord=(w,slow)=>say(`The word is ${w}. ${full(w)} The word is ${w}.`,slow);
+let AC=null;
+const TUNES={ok:[[784,0,.14],[1175,.08,.3]],no:[[247,0,.22,.1,'triangle'],[208,.12,.3,.09,'triangle']],up:[[523,0,.18],[659,.1,.18],[784,.2,.18],[1047,.3,.55]],done:[[659,0,.16],[880,.1,.3]],tap:[[880,0,.06,.05]]};
+function fx(n){if(!S.set.fx)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const t0=AC.currentTime+.01;for(const[f,dt,d,g,ty]of TUNES[n]){const o=AC.createOscillator(),v=AC.createGain();o.type=ty||'sine';o.frequency.value=f;v.gain.setValueAtTime(.0001,t0+dt);v.gain.exponentialRampToValueAtTime(g||.16,t0+dt+.01);v.gain.exponentialRampToValueAtTime(.0001,t0+dt+d);o.connect(v);v.connect(AC.destination);o.start(t0+dt);o.stop(t0+dt+d+.05)}}catch(e){}}
+
+/* ---------- learning logic ---------- */
+const lvl=p=>{let i=0;while(i+1<LV.length&&p>=LV[i+1])i++;return i};
+function addPts(n){S.points+=n;if(R)R.pts+=n}
+function grade(w,ok,place){const t=today();const o=M[w]||(M[w]={b:0,d:t,r:0,w:0,lw:'',f:t});
+ if(ok){o.r++;o.b=place?2:Math.min(5,o.b+1)}else{o.w++;o.b=1;o.lw=t}o.d=add(t,IV[o.b])}
+function alive(last,t){let d=add(last,1);while(d<t){const wd=pd(d).getDay();if(wd!==0&&wd!==6)return false;d=add(d,1)}return true}
+function streakNow(){if(!S.last)return 0;const t=today();if(S.last===t)return S.streak;return alive(S.last,t)?S.streak:0}
+function bump(){const t=today();if(S.last===t)return;S.streak=S.last&&alive(S.last,t)?S.streak+1:1;S.best=Math.max(S.best,S.streak);S.last=t}
+function pstat(id){let r=0,w=0,seen=0,mast=0;for(const k of PI[id].w){const o=M[k];if(!o)continue;seen++;r+=o.r;w+=o.w;if(o.b>=4)mast++}const n=r+w;return{r,w,n,acc:n?r/n:null,seen,mast,tot:PI[id].w.length}}
+const prog=id=>Math.round(PI[id].w.reduce((a,k)=>a+(M[k]?Math.min(M[k].b,4):0),0)/(PI[id].w.length*4)*100);
+function status(s){if(!s.n)return[0,'Not tried yet'];if(s.n>=4&&s.acc>=.85)return[3,'Strong'];if(s.acc<.6)return[1,'Needs work'];return[2,'Getting there']}
+const dueList=()=>{const t=today();return Object.keys(M).filter(k=>M[k].d<=t).sort((a,b)=>M[a].b-M[b].b||(M[a].d<M[b].d?-1:1))};
+const weakOrder=()=>shuf(P.map(p=>{const s=pstat(p.id);return{id:p.id,sc:s.acc===null?.7:s.acc}})).sort((a,b)=>a.sc-b.sc);
+const unseen=id=>PI[id].w.filter(k=>!M[k]);
+function sessionWords(){const per=S.set.per||12,due=dueList(),q=due.slice(0,Math.ceil(per/2)-1);const hb=habCounts()[0];if(hb&&hb[1]>=2&&HAS[hb[0]])for(const k of shuf(Object.keys(W).filter(k=>!q.includes(k)&&HAS[hb[0]](k)&&(!M[k]||M[k].b<4))).slice(0,3))q.push(k);
+ for(const p of weakOrder()){if(q.length>=per)break;for(const k of shuf(unseen(p.id)).slice(0,2))if(q.length<per)q.push(k)}
+ for(const k of due)if(q.length<per&&!q.includes(k))q.push(k);
+ if(q.length<per)for(const k of Object.keys(M).filter(k=>!q.includes(k)).sort((a,b)=>M[a].b-M[b].b))if(q.length<per)q.push(k);
+ return shuf(q)}
+function placeWords(){const q=[];for(const p of P){if(p.id[0]==='c'&&p.id[1]==='h')continue;q.push(...shuf(p.w.slice()).slice(0,Y56.includes(p.id)?2:1))}
+ const ch=[...PI.chA.w,...PI.chB.w];q.push(...shuf(ch.filter(k=>SCHOOL.includes(k))).slice(0,2),...shuf(ch.filter(k=>!SCHOOL.includes(k))).slice(0,2));return shuf(q)}
+function testWords(){const q=shuf(Object.keys(M).filter(k=>M[k].w>0).sort((a,b)=>M[a].b-M[b].b).slice(0,10)).slice(0,6);const order=weakOrder();
+ for(let i=0;q.length<20&&i<300;i++){const u=shuf(unseen(order[i%order.length].id).filter(k=>!q.includes(k)));if(u.length)q.push(u[0])}
+ for(const k of shuf(Object.keys(W)))if(q.length<20&&!q.includes(k))q.push(k);return shuf(q)}
+function lcs(a,b){const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const ka=new Array(n).fill(false),kb=new Array(m).fill(false);let i=0,j=0;
+ while(i<n&&j<m){if(a[i]===b[j]){ka[i]=kb[j]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return[ka,kb]}
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").trim();
+
+/* ---------- maths ---------- */
+const TP=[['add','Adding (column method)'],['sub','Subtracting (column method)'],['mul1','Short multiplication'],['lmul','Long multiplication'],['sdiv','Short division'],['ldiv','Long division'],['p10','× and ÷ by 10, 100 and 1,000'],['ord','Order of operations'],['pow','Squares and cubes'],['fadd','Adding and subtracting fractions'],['fmul','Multiplying and dividing fractions'],['pct','Percentages of amounts'],['dec','Multiplying decimals']].map(([id,n])=>({id,n}));
+const TI=Object.fromEntries(TP.map(t=>[t.id,t]));
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)];
+const rd=n=>Math.round(n*1e6)/1e6;
+const nf=n=>rd(n).toLocaleString('en-GB',{maximumFractionDigits:6});
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const FR=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+function frA(n,d){const g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);if(n>d)return `${Math.floor(n/d)} ${n%d}/${d}`;return `${n}/${d}`}
+function frH(n,d){const g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);if(n>d)return `${Math.floor(n/d)}${FR(n%d,d)}`;return FR(n,d)}
+const col=rows=>{const w=Math.max(...rows.map(r=>r.length));return `<pre class="col">${rows.map(r=>r==='-'?'─'.repeat(w):r.padStart(w)).join('\n')}</pre>`};
+const digs=n=>String(n).split('').reverse().map(Number);
+const noCarry=(a,b)=>{const x=digs(a),y=digs(b);let s=0;for(let i=0;i<Math.max(x.length,y.length);i++)s+=((x[i]||0)+(y[i]||0))%10*10**i;return s};
+const noBorrow=(a,b)=>{const x=digs(a),y=digs(b);let s=0;for(let i=0;i<x.length;i++)s+=Math.abs((x[i]||0)-(y[i]||0))*10**i;return s};
+const noCarryMul=(a,b)=>{const x=digs(a);let s=0;for(let i=0;i<x.length;i++)s+=(x[i]*b)%10*10**i;return s};
+const dropZeros=q=>/0/.test(String(q))?+String(q).replace(/0/g,''):NaN;
+const GEN={
+add(L){if(L===3){const a=ri(100,9999)/100,b=ri(1000,99999)/1000,v=rd(a+b);return{q:`${nf(a)} + ${nf(b)} =`,v,a:nf(v),sl:[[rd(a/10+b),'dp'],[rd(a+b/10),'dp']],st:`<p>Line up the decimal points, then fill the gap with a zero so both numbers have the same number of decimal places. Add each column from the right.</p>${col([a.toFixed(3),'+ '+b.toFixed(3),'-',v.toFixed(3)])}<p>So the answer is ${nf(v)}.</p>`}}
+ const a=L===1?ri(1200,9999):ri(12000,89999),b=L===1?ri(300,9999):ri(1000,9999),v=a+b;return{q:`${nf(a)} + ${nf(b)} =`,v,a:nf(v),sl:[[noCarry(a,b),'carry']],st:`<p>Line up the ones, tens, hundreds and thousands, then add each column from the right. Carry a 1 when a column makes 10 or more.</p>${col([''+a,'+ '+b,'-',''+v])}`}},
+sub(L){const a=L===1?ri(2000,9999):L===2?ri(20000,99999):pick([ri(2,9)*1000+ri(0,9),ri(2,9)*10000+ri(1,99)]),b=L===1?ri(100,999):ri(1000,Math.min(a-100,9999)),v=a-b;return{q:`${nf(a)} − ${nf(b)} =`,v,a:nf(v),sl:[[noBorrow(a,b),'borrow']],st:`<p>Line up the place values and subtract each column from the right. If the top digit is smaller, exchange 1 from the column to its left.${/0/.test(String(a).slice(1))?' Where there are zeros, keep moving left until you find a digit you can exchange from.':''}</p>${col([''+a,'− '+b,'-',''+v])}<p>Check: ${nf(v)} + ${nf(b)} = ${nf(a)}.</p>`}},
+mul1(L){const a=L===1?ri(120,999):ri(1000,9999),b=L===3?ri(6,9):ri(3,9),v=a*b;return{q:`${nf(a)} × ${b} =`,v,a:nf(v),sl:[[noCarryMul(a,b),'carry']],st:`<p>Multiply each digit by ${b}, starting with the ones. Write carried digits small under the next column and add them on.</p>${col([''+a,'× '+b,'-',''+v])}`}},
+lmul(L){const a=L===1?ri(23,98):L===2?ri(120,999):ri(1000,4999);let b=ri(12,89);if(b%10===0)b++;const u=b%10,t=b-u,p1=a*u,p2=a*t,v=a*b;return{q:`${nf(a)} × ${b} =`,v,a:nf(v),pap:1,sl:[[p1+p2/10,'zero'],[p1,'half'],[p2,'half']],st:`${col([''+a,'× '+b,'-',''+p1,''+p2,'-',''+v])}<ol><li>${nf(a)} × ${u} = ${nf(p1)}</li><li>${nf(a)} × ${t} = ${nf(p2)}: write a 0 in the ones column first, then multiply by ${t/10}.</li><li>Add them: ${nf(p1)} + ${nf(p2)} = ${nf(v)}</li></ol><p class="note">In the real test this is worth 2 marks. Always show your method: you can still get 1 mark if you make one small slip.</p>`}},
+sdiv(L){const d=ri(3,9),mx=Math.floor(9999/d),q=L===1?ri(Math.ceil(100/d),Math.floor(999/d)):L===2?ri(Math.ceil(1000/d),mx):ri(1,Math.floor(mx/100))*100+ri(1,9),n=d*q,lines=[];let r=0,started=false;for(const ch of String(n)){const cur=r*10+(+ch),qd=Math.floor(cur/d);r=cur%d;if(!started&&qd===0){lines.push(`${d} won't go into ${cur}, so carry the ${cur}.`);continue}started=true;lines.push(`${cur} ÷ ${d} = ${qd}${r?` remainder ${r}, so carry the ${r}`:''}.`)}
+ return{q:`${nf(n)} ÷ ${d} =`,v:q,a:nf(q),pap:1,sl:[[dropZeros(q),'zeroq']],st:`<p>Use the bus stop and work from the left:</p><ol>${lines.map(l=>`<li>${l}</li>`).join('')}</ol><p>So the answer is ${nf(q)}. Check: ${nf(q)} × ${d} = ${nf(n)}.</p>`}},
+ldiv(L){let d=L===1?ri(12,19):L===2?ri(12,39):ri(21,39);if(d%10===0||d%11===0)d++;const q=L===1?ri(Math.ceil(100/d),Math.floor(999/d)):L===2?ri(12,99):ri(101,Math.floor(9999/d)),n=d*q,ds=String(n),lines=[];let cur=0,i=0;while(i<ds.length&&cur<d){cur=cur*10+(+ds[i]);i++}
+ const stp=c=>{const k=Math.floor(c/d);return `${k} × ${d} = ${k*d}, and ${c} − ${k*d} = ${c-k*d}.`};lines.push(`${d} goes into ${cur}: ${stp(cur)}`);let rem=cur%d;
+ while(i<ds.length){cur=rem*10+(+ds[i]);lines.push(`Bring down the ${ds[i]} to make ${cur}. ${stp(cur)}`);rem=cur%d;i++}
+ return{q:`${nf(n)} ÷ ${d} =`,v:q,a:nf(q),pap:1,sl:[[dropZeros(q),'zeroq']],st:`<p>Tip: write out the ${d} times table first: ${[1,2,3,4,5,6,7,8,9].map(k=>k*d).join(', ')}.</p><ol>${lines.map(l=>`<li>${l}</li>`).join('')}</ol><p>So the answer is ${nf(q)}. Short division is fine too if you prefer it.</p>`}},
+p10(L){let k,n,m;if(L===1){m=Math.random()<.6;k=ri(1,2);n=m?ri(10,999):ri(1,99)*10**k}else if(L===2){m=Math.random()<.5;k=ri(1,3);n=pick([ri(1,999)/10,ri(1,9999)/100,ri(10,999)])}else{m=false;k=ri(2,3);n=pick([ri(1,99)/10,ri(1,999)/100,ri(1,99)])}
+ const f=10**k,v=rd(m?n*f:n/f);return{q:`${nf(n)} ${m?'×':'÷'} ${nf(f)} =`,v,a:nf(v),sl:[[rd(m?n/f:n*f),'direction'],[rd(v*10),'place'],[rd(v/10),'place']],st:`<p>${m?'Multiplying':'Dividing'} by ${nf(f)} moves every digit ${k} place${k>1?'s':''} to the ${m?'left':'right'}, so the number gets ${m?'bigger':'smaller'}.</p><p>${nf(n)} ${m?'×':'÷'} ${nf(f)} = <b>${nf(v)}</b></p>`}},
+ord(L){const t=L===1?ri(0,1):L===2?ri(2,3):ri(0,3);let q,v,s,w=NaN;
+ if(t===0){const a=ri(2,30),b=ri(2,9),c=ri(2,9);v=a+b*c;w=(a+b)*c;q=`${a} + ${b} × ${c} =`;s=`Multiply before you add: ${b} × ${c} = ${b*c}, then ${a} + ${b*c} = ${v}.`}
+ else if(t===1){const a=ri(2,15),b=ri(2,15),c=ri(2,9);v=(a+b)*c;w=a+b*c;q=`(${a} + ${b}) × ${c} =`;s=`Brackets first: ${a} + ${b} = ${a+b}, then ${a+b} × ${c} = ${v}.`}
+ else if(t===2){const c=ri(2,9),k=ri(2,12),b=c*k,a=ri(k+1,60);v=a-k;w=(a-b)/c;q=`${a} − ${b} ÷ ${c} =`;s=`Divide before you subtract: ${b} ÷ ${c} = ${k}, then ${a} − ${k} = ${v}.`}
+ else{const a=ri(2,12),b=ri(2,12),c=ri(2,9),d=ri(2,9);v=a*b+c*d;w=(a*b+c)*d;q=`${a} × ${b} + ${c} × ${d} =`;s=`Do both multiplications first: ${a} × ${b} = ${a*b} and ${c} × ${d} = ${c*d}. Then ${a*b} + ${c*d} = ${v}.`}
+ return{q,v,a:nf(v),sl:[[w,'order']],st:`<p>${s}</p><p class="note">The order is: brackets, then powers, then × and ÷, then + and −.</p>`}},
+pow(L){const t=L===1?0:L===2?ri(0,1):ri(2,3);let q,v,s,w;
+ if(t===0){const a=ri(2,12);v=a*a;w=a*2;q=`${a}² =`;s=`${a}² means ${a} × ${a} = ${v}.`}
+ else if(t===1){const a=pick([2,3,4,5,10]);v=a**3;w=a*3;q=`${a}³ =`;s=`${a}³ means ${a} × ${a} × ${a} = ${v}.`}
+ else if(t===2){const a=ri(4,12),b=ri(2,a-1);v=a*a-b*b;w=a*2-b*2;q=`${a}² − ${b}² =`;s=`${a}² = ${a*a} and ${b}² = ${b*b}, so ${a*a} − ${b*b} = ${v}.`}
+ else{const a=pick([2,3,4,5]),b=ri(2,40);v=a**3+b;w=a*3+b;q=`${a}³ + ${b} =`;s=`${a}³ = ${a**3}, then ${a**3} + ${b} = ${v}.`}
+ return{q,v,a:nf(v),sl:[[w,'power']],st:`<p>${s}</p>`}},
+fadd(L){if(L===1){const d=ri(4,12),n1=ri(1,d-1),n2=ri(1,d-1),plus=Math.random()<.6||n1<=n2,top=plus?n1+n2:n1-n2,sg=plus?'+':'−';
+  return{q:`${FR(n1,d)} ${sg} ${FR(n2,d)} =`,v:top/d,a:frA(top,d),sl:[[top/(2*d),'fracadd']],st:`<p>The bottom numbers (denominators) are already the same, so just ${plus?'add':'subtract'} the top numbers: ${n1} ${sg} ${n2} = ${top}.</p><p>So the answer is ${FR(top,d)}${gcd(top,d)>1||top>d?` = ${frH(top,d)}`:''}.</p>`}}
+ const d1=pick([2,3,4,5,6]),k=pick([2,3,4]),d2=d1*k,n1=ri(1,d1-1),n2=ri(1,d2-1),wh=L===3?ri(1,4):0,plus=Math.random()<.55||n1*k<=n2,top=plus?n1*k+n2:n1*k-n2,sg=plus?'+':'−',v=wh+top/d2;
+ return{q:`${wh||''}${FR(n1,d1)} ${sg} ${FR(n2,d2)} =`,v,a:frA(wh*d2+top,d2),sl:[[wh+(plus?n1+n2:Math.abs(n1-n2))/(d1+d2),'fracadd'],[wh+(plus?n1+n2:n1-n2)/d2,'fracconv']],st:`<p>Make the bottom numbers (denominators) the same. Multiply the top and bottom of ${FR(n1,d1)} by ${k}: ${FR(n1,d1)} = ${FR(n1*k,d2)}.</p><p>${FR(n1*k,d2)} ${sg} ${FR(n2,d2)} = ${FR(top,d2)}${wh?`, then add the ${wh} whole${wh>1?'s':''}: ${frH(wh*d2+top,d2)}`:gcd(top,d2)>1||top>d2?` = ${frH(top,d2)}`:''}.</p><p class="note">Any correct equivalent answer gets the mark.</p>`}},
+fmul(L){const t=L===1?0:L===2?1:ri(1,2);
+ if(t===0){const d=pick([3,4,5,6,8,10]),n=ri(1,d-1),w=d*ri(2,12),v=n*w/d;return{q:`${FR(n,d)} × ${w} =`,v,a:nf(v),sl:[[w/d,'fracof'],[n*w,'fracof']],st:`<p>Find ${FR(1,d)} of ${w} by dividing by ${d}: ${w} ÷ ${d} = ${w/d}.</p><p>Then multiply by ${n}: ${w/d} × ${n} = ${v}.</p>`}}
+ if(t===1){const d1=pick([2,3,4,5]),d2=pick([3,4,5,6]),n1=ri(1,d1-1),n2=ri(1,d2-1),tn=n1*n2,td=d1*d2;return{q:`${FR(n1,d1)} × ${FR(n2,d2)} =`,v:tn/td,a:frA(tn,td),sl:[[(n1+n2)/(d1+d2),'fracmul'],[tn/Math.max(d1,d2),'fracmul']],st:`<p>Multiply the top numbers: ${n1} × ${n2} = ${tn}. Multiply the bottom numbers: ${d1} × ${d2} = ${td}.</p><p>So the answer is ${FR(tn,td)}${gcd(tn,td)>1?` = ${frH(tn,td)}`:''}.</p>`}}
+ const d=pick([2,3,4,5]),n=ri(1,d-1),w=ri(2,6),td=d*w;return{q:`${FR(n,d)} ÷ ${w} =`,v:n/td,a:frA(n,td),sl:[[n*w/d,'fracdiv']],st:`<p>Dividing a fraction by ${w} makes each piece ${w} times smaller, so multiply the bottom number by ${w}: ${d} × ${w} = ${td}.</p><p>So the answer is ${FR(n,td)}${gcd(n,td)>1?` = ${frH(n,td)}`:''}.</p>`}},
+pct(L){const[p,base]=pick(L===1?[[10,10],[50,2],[25,4]]:L===2?[[5,20],[20,5],[75,4],[1,100]]:[[15,20],[30,10],[40,5],[60,5]]),A=base*ri(2,Math.floor(1200/base)),v=A*p/100,ten=A/10;let h;
+ if(p===10)h=`10% means divide by 10: ${nf(A)} ÷ 10 = ${nf(v)}.`;else if(p===50)h=`50% is a half: ${nf(A)} ÷ 2 = ${nf(v)}.`;else if(p===25)h=`25% is a quarter: ${nf(A)} ÷ 4 = ${nf(v)}.`;else if(p===75)h=`25% is ${nf(A/4)}, so 75% is 3 × ${nf(A/4)} = ${nf(v)}.`;else if(p===1)h=`1% means divide by 100: ${nf(A)} ÷ 100 = ${nf(v)}.`;else if(p===5)h=`10% is ${nf(ten)}, so 5% is half of that: ${nf(v)}.`;else if(p===15)h=`10% is ${nf(ten)} and 5% is ${nf(ten/2)}, so 15% is ${nf(ten)} + ${nf(ten/2)} = ${nf(v)}.`;else h=`10% is ${nf(ten)} (divide by 10), so ${p}% is ${p/10} × ${nf(ten)} = ${nf(v)}.`;
+ return{q:`${p}% of ${nf(A)} =`,v,a:nf(v),sl:[[rd(A/p),'pct'],[rd(ten),'pct']],st:`<p>${h}</p>`}},
+dec(L){let big,dp;if(L===1){dp=1;big=ri(1,9)*10+ri(1,9)}else if(L===2){dp=2;big=ri(10,99)*10+ri(1,9)}else{dp=pick([1,2]);big=ri(1,9)}
+ const a=big/10**dp,b=ri(3,9),prod=big*b,v=rd(prod/10**dp);return{q:`${nf(a)} × ${b} =`,v,a:nf(v),sl:[[rd(v*10),'dp'],[rd(v/10),'dp'],[rd(v*100),'dp']],st:`<p>Ignore the decimal point for a moment: ${big} × ${b} = ${prod}.</p><p>${nf(a)} has ${dp} decimal place${dp>1?'s':''}, so the answer does too: <b>${nf(v)}</b>.</p>`}}
+};
+const MSL={carry:['Carrying slip','Looks like a carrying slip: when a column makes 10 or more, carry the 1 into the next column.'],
+ borrow:['Exchanging slip','Looks like you took the smaller digit away from the bigger one in a column. When the top digit is smaller, exchange from the next column instead.'],
+ zero:['Forgot the 0 in long multiplication','Looks like you forgot the 0 at the start of the second row. When you multiply by the tens digit, put a 0 in the ones column first.'],
+ half:['Only did one row of long multiplication','Looks like you only did one row. Multiply by the ones digit and the tens digit, then add the two rows together.'],
+ zeroq:['Missed a 0 in a division answer','Looks like a 0 is missing from your answer. When the number won\'t go, write 0 in the answer above it before you carry on.'],
+ place:['Place value slip','Your digits are right but the place value is out. Count how many places the digits should move.'],
+ direction:['Mixed up × and ÷','Looks like you went the wrong way: multiplying makes the number bigger, dividing makes it smaller.'],
+ order:['Worked left to right','Looks like you worked from left to right. Do brackets first, then × and ÷, then + and −.'],
+ power:['Squared or cubed slip','Remember: 5² means 5 × 5, not 5 × 2. And 5³ means 5 × 5 × 5.'],
+ fracadd:['Added the bottom numbers','You can\'t add or subtract the bottom numbers. Make the denominators the same, then add or subtract only the top numbers.'],
+ fracconv:['Only changed the bottom number','When you change the denominator, change the top number too: whatever you do to the bottom, do to the top.'],
+ fracof:['Fraction of an amount slip','For a fraction of an amount, divide by the bottom number, then multiply by the top number.'],
+ fracmul:['Fraction multiplying slip','To multiply fractions, multiply the tops and multiply the bottoms. You don\'t need the same denominators.'],
+ fracdiv:['Multiplied instead of divided','Dividing a fraction makes it smaller: multiply the bottom number, not the top.'],
+ pct:['Percentage slip','Find 10% first by dividing by 10, then build up to the percentage you need.'],
+ dp:['Decimal point slip','The digits are right but the decimal point is in the wrong place. Count the decimal places in the question: the answer has the same number.'],
+ digit:['One digit out','Only one digit is wrong. Check that step again, especially your times tables.']};
+function findSlip(q,x){if(!isFinite(x))return'';for(const[s,ty]of q.sl||[])if(isFinite(s)&&Math.abs(s-q.v)>1e-9&&Math.abs(s-x)<1e-9)return ty;const v=q.v;
+ for(const f of[10,100,1000,.1,.01,.001])if(Math.abs(x-v*f)<1e-9)return'place';
+ if(Number.isInteger(v)&&Number.isInteger(x)){if([10,100,1000,10000].includes(Math.abs(x-v)))return'carry';const a=String(v),b=String(x);if(a.length===b.length&&[...a].filter((c,i)=>c!==b[i]).length===1)return'digit'}return''}
+function mval(s){s=s.replace(/,/g,'').trim().replace(/\s+/g,' ');let m;if(m=s.match(/^(\d+) (\d+)\/(\d+)$/))return +m[3]?(+m[1])+(+m[2])/(+m[3]):NaN;if(m=s.match(/^(\d+)\/(\d+)$/))return +m[2]?(+m[1])/(+m[2]):NaN;if(/^(\d+\.?\d*|\.\d+)$/.test(s))return parseFloat(s);return NaN}
+const plain=h=>h.replace(/(\d+)<span class="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,'$1 $2/$3').replace(/<span class="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,'$1/$2').replace(/<[^>]+>/g,'').trim();
+
+function mgrade(id,ok){const t=today(),o=S.mt[id]||(S.mt[id]={r:0,w:0,b:0,d:t});if(ok){o.r++;o.b=Math.min(5,o.b+1)}else{o.w++;o.b=1}o.d=add(t,IV[o.b])}
+function mstat(id){const o=S.mt[id];if(!o)return{n:0,acc:null,b:0};const n=o.r+o.w;return{n,acc:n?o.r/n:null,b:o.b}}
+const mlev=id=>(S.ml[id]&&S.ml[id].L)||2;
+function mlevel(id,ok,place){const t=today(),o=S.ml[id]||(S.ml[id]={L:2,cs:0,c0:'',ws:0});
+ if(place){if(!ok)o.L=1;return''}
+ if(ok){o.ws=0;if(!o.cs)o.c0=t;o.cs++;if(o.cs>=3&&o.c0<t&&o.L<3){o.L++;o.cs=0;return'up'}}
+ else{o.cs=0;o.ws++;if(o.ws>=2&&o.L>1){o.L--;o.ws=0;return'down'}}return''}
+const mk=id=>Object.assign({t:id,L:mlev(id)},GEN[id](mlev(id)));
+function mSession(n){const t=today(),sc=shuf(TP.map(x=>{const s=mstat(x.id),o=S.mt[x.id];return{id:x.id,sc:s.acc===null?.7:s.acc,due:!!(o&&o.d<=t)}})).sort((a,b)=>a.sc-b.sc),ids=[],cnt={};
+ const put=id=>{if(ids.length<n&&(cnt[id]||0)<2){ids.push(id);cnt[id]=(cnt[id]||0)+1}};
+ const sl=slipCounts();if(sl.length){const tp=S.mer.filter(e=>e.s===sl[0][0]).map(e=>e.t).pop();if(tp)put(tp)}
+ sc.slice(0,2).forEach(x=>{put(x.id);put(x.id)});sc.filter(x=>x.due).forEach(x=>put(x.id));shuf(sc.slice()).forEach(x=>put(x.id));return shuf(ids).map(mk)}
+const mPlace=()=>shuf([...TP.map(x=>x.id),'lmul','ldiv','fadd']).map(mk);
+function mPaper(){const sc=TP.map(x=>({id:x.id,sc:mstat(x.id).acc??.7})).sort((a,b)=>a.sc-b.sc);return shuf([...TP.map(x=>x.id),...sc.slice(0,5).map(x=>x.id)]).map(mk)}
+/* ---------- spelling habits ---------- */
+function lev(a,b){const n=b.length;let p=[...Array(n+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const und=s=>s.replace(/(.)\1+/g,'$1');
+const silT=s=>s.replace(/^kn/,'n').replace(/^wr/,'r').replace(/^gn/,'n').replace(/^rh/,'r').replace(/mb$/,'m').replace(/mn$/,'m').replace(/stle$/,'sle').replace(/ubt/,'ut').replace(/scle/,'sle').replace(/sc([ie])/g,'s$1').replace(/isl/,'il').replace(/gh/g,'');
+const SUF=[['ssion','tion','sion','cian'],['able','ible'],['ance','ence'],['ancy','ency'],['ant','ent'],['cious','tious'],['cial','tial'],['ally','ly'],['ary','ery','ory']];
+const sufOf=w=>{for(const g of SUF)for(const m of g)if(w.endsWith(m))return[g,m];return null};
+const PAIRS={advice:'advise',advise:'advice',practice:'practise',practise:'practice',effect:'affect',affect:'effect',stationery:'stationary',stationary:'stationery',whose:"who's","who's":'whose',aloud:'allowed',allowed:'aloud',dessert:'desert',desert:'dessert',guest:'guessed'};
+function habits(a,w){const t=w.toLowerCase(),d0=lev(a,t),h=[];if(!d0)return h;if(PAIRS[t]===a)return['homo'];
+ if(lev(und(a),und(t))<d0)h.push('dbl');
+ if(silT(t)!==t&&lev(a,silT(t))<d0)h.push('silent');
+ const sf=sufOf(t);if(sf&&sf[0].some(m=>m!==sf[1]&&lev(a,t.slice(0,-sf[1].length)+m)<d0))h.push('suffix');
+ if(/ie|ei/.test(t)&&lev(a,t.replace(/ie/g,'#').replace(/ei/g,'ie').replace(/#/g,'ei'))<d0)h.push('ie');
+ if(/ph/.test(t)&&lev(a,t.replace(/ph/g,'f'))<d0)h.push('ph');
+ if(/c[eiy]/.test(t)&&lev(a,t.replace(/c([eiy])/g,'s$1'))<d0)h.push('softc');
+ if(!h.length){const[ka,kb]=lcs(a,t),ma=[...a].filter((c,i)=>!ka[i]),mb=[...t].filter((c,i)=>!kb[i]);if(ma.length&&mb.length&&ma.length<=3&&[...ma,...mb].every(c=>/[aeiouy]/.test(c)))h.push('vowel')}
+ return h.length?h.sort((x,y)=>(y==='suffix')-(x==='suffix')):['other']}
+const HAS={dbl:k=>/(.)\1/.test(k),silent:k=>silT(k.toLowerCase())!==k.toLowerCase(),suffix:k=>!!sufOf(k),ie:k=>/ie|ei/.test(k),ph:k=>/ph/.test(k),softc:k=>/c[eiy]/.test(k),vowel:k=>W[k].p==='chA'||W[k].p==='chB',homo:k=>W[k].p==='homo'};
+const HB={dbl:'Double letters',silent:'Silent letters',suffix:'Word endings',ie:'ie or ei',ph:'ph for f',softc:'Soft c',vowel:'Vowel sounds',homo:'Homophone mix-ups'};
+function habitTip(h,w){const t=w.toLowerCase();
+ if(h==='dbl'){const d=t.match(/(.)\1/g);return d?`Watch the double letters: ${w} has ${d.join(' and ')}.`:`${w} has no double letters, so don't add one.`}
+ if(h==='silent')return `There's a letter in ${w} that you can't hear. Say it in a spelling voice to help you remember it.`;
+ if(h==='suffix'){const s=sufOf(t);return `Check the ending: ${w} ends in -${s?s[1]:''}.`}
+ if(h==='ie')return `ie or ei? ${w} has ${(t.match(/ie|ei/)||[''])[0]}. Remember: i before e, except after c.`;
+ if(h==='ph')return `The 'f' sound in ${w} is spelled ph.`;
+ if(h==='softc')return `The 's' sound in ${w} is spelled with a c. A c before e, i or y says 's'.`;
+ if(h==='vowel')return `Listen for the vowel you can't hear clearly. Say ${w} slowly in a spelling voice.`;
+ if(h==='homo')return `That's the other homophone. Listen to the sentence: which meaning fits?`;return''}
+const since=n=>add(today(),-n);
+function habCounts(days=21){const c={},f=since(days);for(const e of S.er)if(e.d>=f)for(const h of e.h)if(h!=='other')c[h]=(c[h]||0)+1;return Object.entries(c).sort((a,b)=>b[1]-a[1])}
+function slipCounts(days=21){const c={},f=since(days);for(const e of S.mer)if(e.d>=f&&e.s)c[e.s]=(c[e.s]||0)+1;return Object.entries(c).sort((a,b)=>b[1]-a[1])}
+function report(){const t=today(),win=n=>[...Array(n)].map((_,i)=>S.days[add(t,-i)]).filter(Boolean).reduce((x,d)=>[x[0]+d.s,x[1]+d.n,x[2]+d.ok],[0,0,0]),pc=(a,b)=>b?Math.round(a/b*100)+'%':'-',[s7,n7,o7]=win(7),[s14,n14,o14]=win(14);
+ const L=[`SATs trainer progress report - ${nice(t)} ${t.slice(0,4)}`,`Name: ${S.name}. Streak: ${streakNow()} (best ${S.best}). Points: ${S.points} (${LN[lvl(S.points)]}).`,`Last 7 days: ${s7} sessions, ${pc(o7,n7)} right first time. Last 14 days: ${s14} sessions, ${pc(o14,n14)}.`,'','SPELLING - patterns (right first time, words tried, status):'];
+ for(const p of P){const s=pstat(p.id);L.push(`- ${p.n}: ${s.n?Math.round(s.acc*100)+'%':'-'}, ${s.seen}/${s.tot}, ${status(s)[1]}`)}
+ L.push('Spelling habits, last 21 days: '+(habCounts().map(([k,n])=>`${HB[k]} ${n}`).join(', ')||'none'));
+ L.push('Recent spelling mistakes (word -> typed): '+(S.er.slice(-25).map(e=>`${e.w} -> ${e.a}`).join('; ')||'none'));
+ L.push('Spelling tests: '+(S.tests.slice(-6).map(x=>`${nice(x.d)} ${x.s}/${x.n} (missed: ${x.miss.join(', ')||'none'})`).join('; ')||'none'),'','MATHS - topics (level, right first time, questions):');
+ for(const x of TP){const s=mstat(x.id);L.push(`- ${x.n}: level ${mlev(x.id)}, ${s.n?Math.round(s.acc*100)+'%':'-'}, ${s.n}`)}
+ L.push('Maths slips, last 21 days: '+(slipCounts().map(([k,n])=>`${MSL[k][0]} ${n}`).join(', ')||'none'));
+ L.push('Recent maths mistakes: '+(S.mer.slice(-15).map(e=>`${e.q} ${e.c} (typed ${e.a||'nothing'}${e.s?', '+MSL[e.s][0]:''})`).join('; ')||'none'));
+ L.push('Mini-papers: '+(S.mtests.slice(-6).map(x=>`${nice(x.d)} ${x.s}/${x.n}`).join('; ')||'none'));return L.join('\n')}
+
+/* ---------- screens ---------- */
+function topHTML(){const p=S.points,i=lvl(p),nx=LV[i+1],pct=nx?Math.round((p-LV[i])/(nx-LV[i])*100):100,st=streakNow();
+ return `<div class="in"><div class="hello"><h1>Hi ${esc(S.name||'there')}!</h1><p>SATs trainer: spelling and maths</p></div>
+ <div class="stats2"><div class="stat">${ICON.flame}<div><b>${st}</b><small>day streak</small></div></div><div class="stat">${ICON.star}<div><b>${p.toLocaleString('en-GB')}</b><small>points</small></div></div></div>
+ <div class="lvl"><span>Level ${i+1}: <strong>${LN[i]}</strong></span><div class="bar"><i style="width:${pct}%"></i></div><span>${nx?`${(nx-p).toLocaleString('en-GB')} points to ${LN[i+1]}`:'Top level reached!'}</span></div></div>`}
+function homeHTML(){const t=today(),done=!!S.days[t],per=S.set.per||12,due=dueList().length,lt=S.tests[S.tests.length-1],lm=S.mtests[S.mtests.length-1],mon=add(t,-((pd(t).getDay()+6)%7));
+ const sp=!S.placed?`<h2>Spelling</h2><p>Start with a quick check: 24 words, about 12 minutes.</p><button class="go" data-a="place">Start the check</button><button class="lk" data-a="train">Skip it</button>`:`<h2>Spelling</h2><p>${per} words, about 10 minutes${due?` · ${Math.min(due,Math.ceil(per/2))} to review`:''}</p><button class="go" data-a="train">Start spelling</button>`;
+ const ma=!S.mplaced?`<h2>Maths</h2><p>Start with a quick check: 16 arithmetic questions, about 15 minutes. Have paper ready for working out.</p><button class="go" data-a="mplace">Start the check</button><button class="lk" data-a="mtrain">Skip it</button>`:`<h2>Maths</h2><p>10 arithmetic questions, about 12 minutes. Have paper ready for working out.</p><button class="go" data-a="mtrain">Start maths</button>`;
+ let h=done?`<p class="ban" style="margin:0 0 14px">Today's training is done and your streak is safe. Extra rounds still earn points!</p>`:'';
+ h+=`<div class="row2"><section class="card hero2">${sp}</section><section class="card hero2">${ma}</section></div>`;
+ h+=`<div class="row2"><section class="card"><h2>Weekly tests</h2><p>Try each one once a week, like the real SATs.</p><p>Spelling test: ${lt?`<b>${lt.s}/${lt.n}</b> on ${nice(lt.d)}`:'not tried yet'}<br>Maths mini-paper: ${lm?`<b>${lm.s}/${lm.n}</b> on ${nice(lm.d)}`:'not tried yet'}</p><button class="btn blue" data-a="test">Spelling test</button> <button class="btn blue" data-a="mtest">Maths mini-paper</button></section>
+ <section class="card"><h2>This week</h2><p>Spelling or maths on a school day grows your streak. Weekends don't break it.</p><div class="week">${['M','T','W','T','F','S','S'].map((d,i)=>{const day=add(mon,i);return `<span><i class="${S.days[day]?'on':''} ${day===t?'now':''}"></i>${d}</span>`}).join('')}</div></section></div>`;
+ const hc=habCounts(),sc2=slipCounts();if(hc.length||sc2.length)h+=`<section class="card"><h2>Your watch-outs</h2><p>The trainer has spotted these and is giving you extra practice with them.</p><div class="chipz" style="justify-content:flex-start">${hc.slice(0,2).map(([k,n])=>`<span>Spelling: ${HB[k]} (${n})</span>`).join('')}${sc2.slice(0,2).map(([k,n])=>`<span>Maths: ${MSL[k][0]} (${n})</span>`).join('')}</div></section>`;
+ h+=`<section class="card"><h2>Your spelling patterns</h2><p>Bars fill up each time you spell a word right on a new day.</p>${P.map(p=>{const s=pstat(p.id),[c,l]=status(s);return `<div class="pat"><span>${p.n}</span><div class="pbar"><i style="width:${prog(p.id)}%"></i></div><span class="tag t${c}">${l}</span></div>`}).join('')}</section>`;
+ h+=`<section class="card"><h2>Your maths topics</h2><p>Bars fill up as you get each topic right on different days.</p>${TP.map(x=>{const s=mstat(x.id),[c,l]=status(s);return `<div class="pat"><span>${x.n} <small style="color:var(--mut)">· level ${mlev(x.id)}</small></span><div class="pbar"><i style="width:${Math.round(Math.min(s.b,4)/4*100)}%"></i></div><span class="tag t${c}">${l}</span></div>`}).join('')}</section>`;
+ return h+`<button class="gate" id="gate"><i></i><span>Grown-ups: press and hold</span></button>`}
+const KR=['qwertyuiop','asdfghjkl',"zxcvbnm'"];
+const kbHTML=()=>`<div class="kb">${KR.map((r,i)=>`<div class="kr">${[...r].map(c=>`<button class="k" tabindex="-1" data-k="${c}" aria-label="${c==="'"?'apostrophe':c}">${c}</button>`).join('')}${i===2?'<button class="k w" tabindex="-1" data-k="back" aria-label="Delete">⌫</button>':''}</div>`).join('')}</div>`;
+const ansHTML=()=>`${R.typed}<span class="car"></span>`;
+function sentHTML(w,show){const s=W[w].s;if(!show)return s.replace('_','<span class="gap" aria-label="missing word"></span>');const shown=s[0]==='_'?w[0].toUpperCase()+w.slice(1):w;return s.replace('_',`<b>${shown}</b>`)}
+function inputBits(btn){return `<div class="ans" id="ans" aria-live="polite">${ansHTML()}</div><p class="err" id="err">${R.err||''}</p>${kbOn?kbHTML():`<p class="hint">Type the word on your keyboard, then press Enter. <button class="lk" data-a="kbon">Show on-screen keys</button></p>`}${btn}`}
+let tick=null;
+const clock=ms=>{const sec=Math.ceil(Math.max(0,ms)/1000);return Math.floor(sec/60)+':'+pad(sec%60)};
+const KP=['789','456','123','.0/'];
+const kpHTML=()=>`<div class="kp">${KP.map(r=>[...r].map(c=>`<button class="k" tabindex="-1" data-k="${c}">${c}</button>`).join('')).join('')}<button class="k" tabindex="-1" data-k=" " aria-label="Space, for mixed numbers">space</button><button class="k" tabindex="-1" data-k="back" aria-label="Delete">⌫</button></div>`;
+function startM(mode){hush();clearInterval(tick);const q=mode==='mplace'?mPlace():mode==='mtest'?mPaper():mSession(10);
+ R={kind:'m',mode,q,i:0,ph:'ask',typed:'',last:'',err:'',pts:0,ok:0,ok2:0,n:0,miss:[],retry:[],re:false,fixed:0,lv0:lvl(S.points),ans:[]};
+ if(mode==='mtest'){R.end=Date.now()+15*60000;tick=setInterval(()=>{if(!R||R.mode!=='mtest'||scr!=='run'){clearInterval(tick);return}const left=R.end-Date.now(),el=$('#tm');if(el)el.textContent=clock(left);if(left<=0){clearInterval(tick);mFinishTest()}},1000)}
+ scr='run';render();window.scrollTo(0,0)}
+function mrunHTML(){const q=R.q[R.i],tot=R.q.length,test=R.mode==='mtest',place=R.mode==='mplace',pct=Math.round((R.i+(R.ph==='ask'?0:1))/tot*100),frac=q.t==='fadd'||q.t==='fmul';
+ let h=`<div class="run"><div class="rt"><button class="x" data-a="quit" aria-label="Stop">×</button><div class="bar"><i style="width:${pct}%"></i></div><span class="pts"${test?' id="tm"':''}>${test?clock(R.end-Date.now()):'+'+R.pts}</span></div>
+ <p class="num">${place?'Maths starter check':test?'Arithmetic mini-paper (15 minutes)':R.re?'Second chance':'Maths training'} · question ${R.i+1} of ${tot} · ${TI[q.t].n}</p>`;
+ if(R.re&&R.i===0&&R.ph==='ask')h+=`<p class="ban">Second chance round: new questions on the topics you missed.</p>`;
+ h+=`<div class="mq">${q.q}</div>`;
+ if(R.ph==='ask'){h+=`${q.pap?'<p class="hint">Work it out on paper first, then type your answer.</p>':''}<div class="ans" id="ans">${ansHTML()}</div><p class="err" id="err">${R.err||''}</p>${kbOn?kpHTML()+(frac?'<p class="hint">Type fractions like 3/4. For a mixed number, use space: 1 3/4.</p>':''):`<p class="hint">Type your answer, then press Enter.${frac?' Type fractions like 3/4, and mixed numbers with a space: 1 3/4.':''} <button class="lk" data-a="kbon">Show on-screen keys</button></p>`}<div class="acts"><button class="go" data-a="check">${test?(R.i===tot-1?'Finish':'Next'):'Check'}</button></div>`;if(test)h+=`<p class="hint"><button class="lk" data-a="skip">Skip this one</button></p>`}
+ else if(R.ph==='ok')h+=`<div class="fb ok" role="status"><h3>Spot on! +${place||R.re?5:10}</h3><div class="bigw">${q.a}</div>${R.lvmsg==='up'?`<p><b>Level up!</b> ${TI[q.t].n} questions will get a bit harder now.</p>`:''}</div><div class="acts"><button class="go" data-a="next">Next question</button></div>`;
+ else h+=`<div class="fb no" role="status"><h3>Not quite</h3><div class="cmp"><span>You wrote</span><span class="w">${esc(R.last)}</span><span>Answer</span><span class="w">${q.a}</span></div>${R.slip?`<p class="slip"><b>Spotted it:</b> ${MSL[R.slip][1]}</p>`:''}<div class="rule steps2"><b>How to work it out</b>${q.st}</div></div><div class="acts"><button class="go" data-a="next">Next question</button></div>`;
+ return h+'</div>'}
+function mkey(k){if(R.ph==='ask'){if(k==='enter')return mcheck();if(k==='back')R.typed=R.typed.slice(0,-1);else if(/^[0-9./ ]$/.test(k)){if(R.typed.length<14&&!(k===' '&&(!R.typed||R.typed.endsWith(' '))))R.typed+=k}else return;R.err='';paintAns()}else if(k==='enter')mnext()}
+function mcheck(skip){const q=R.q[R.i];if(!skip&&!R.typed.trim()){R.err='Type your answer first.';paintAns();return}
+ const ok=!skip&&Math.abs(mval(R.typed)-q.v)<1e-9;R.last=R.typed;R.slip=ok||skip?'':findSlip(q,mval(R.typed));if(!ok&&!R.re)S.mer.push({d:today(),t:q.t,q:plain(q.q),a:skip?'':R.typed,c:q.a,s:R.slip});R.lvmsg=R.re?'':mlevel(q.t,ok,R.mode==='mplace');
+ if(R.mode==='mtest'){R.ans.push({q,a:skip?'':R.typed,ok,s:R.slip});mgrade(q.t,ok);if(ok)R.ok++;R.n++;R.i++;R.typed='';R.err='';save();if(R.i>=R.q.length)return mFinishTest();render();return}
+ if(R.re){if(ok){R.ok2++;addPts(5)}}else{mgrade(q.t,ok);R.n++;if(ok){R.ok++;addPts(R.mode==='mplace'?5:10)}else{R.miss.push(q.t);if(R.mode==='mtrain')R.retry.push(q.t)}}
+ R.ph=ok?'ok':'no';fx(ok?'ok':'no');save();render();$('#live').textContent=ok?'Correct':'Not quite. The answer is '+q.a}
+function mnext(){R.i++;R.typed='';R.err='';R.ph='ask';if(R.i>=R.q.length){if(R.mode==='mtrain'&&!R.re&&R.retry.length){R.q=shuf(R.retry.map(mk));R.i=0;R.re=true}else return finish()}render();window.scrollTo(0,0)}
+function mFinishTest(){clearInterval(tick);if(!R||scr!=='run')return;while(R.ans.length<R.q.length){const q=R.q[R.ans.length];R.ans.push({q,a:'',ok:false});mgrade(q.t,false);R.n++}
+ const t=today(),first=!S.days[t];addPts(5*R.ok+20);bump();R.sb=first?5*Math.min(S.streak,10):0;addPts(R.sb);const d=S.days[t]||{s:0,n:0,ok:0};d.s++;d.n+=R.n;d.ok+=R.ok;S.days[t]=d;S.mtests.push({d:t,s:R.ok,n:R.q.length});R.lv1=lvl(S.points);save();scr='end';render();window.scrollTo(0,0);fx(R.lv1>R.lv0?'up':'done')}
+function mendHTML(){const test=R.mode==='mtest',place=R.mode==='mplace';let h=`<div class="endv"><h2>${test?'Mini-paper complete!':place?'Maths check done!':R.n&&R.ok===R.n?'Perfect session!':'Maths session complete!'}</h2><div class="score">${R.ok}/${R.n}</div><p>${test?'marks':'right first time'}${R.ok2?` · ${R.ok2} more in the second chance round`:''}</p>`;
+ if(R.lv1>R.lv0)h+=`<div class="lvup">Level up! You're now a ${LN[R.lv1]}</div>`;
+ h+=`<div class="gain"><span><b>+${R.pts}</b>points</span><span><b>${S.streak}</b>day streak${R.sb?` (+${R.sb} bonus)`:''}</span></div>`;
+ if(test)h+=`<section class="card" style="text-align:left">${R.ans.map((x,i)=>`<div class="mk"><span class="n">${i+1}.</span><span>${x.q.q} <b>${x.q.a}</b>${x.ok?'':`<br><small style="color:var(--bad)">You wrote: ${x.a?esc(x.a):'(no answer)'}${x.s?` · ${MSL[x.s][0]}`:''}</small>`}</span><span class="tag ${x.ok?'t3':'t1'}">${x.ok?'✓':'✗'}</span></div>`).join('')}</section>`;
+ else{const ts=[...new Set(R.miss)];if(ts.length)h+=`<p>Topics to practise:</p><div class="chipz">${ts.map(t=>`<span>${TI[t].n}</span>`).join('')}</div>`}
+ return h+`<button class="go" style="margin-top:26px" data-a="home">Back to home</button></div>`}
+function runHTML(){if(R.kind==='m')return mrunHTML();const w=R.q[R.i],e=W[w],tot=R.q.length,pct=Math.round((R.i+(R.ph==='ask'?0:1))/tot*100),place=R.mode==='place';
+ let h=`<div class="run"><div class="rt"><button class="x" data-a="quit" aria-label="Stop">×</button><div class="bar"><i style="width:${pct}%"></i></div><span class="pts">+${R.pts}</span></div>
+ <p class="num">${place?'Starter check':R.re?'Second chance':'Training'} · word ${R.i+1} of ${tot}</p>`;
+ if(R.re&&R.i===0&&R.ph==='ask')h+=`<p class="ban">Second chance round: these are the words you missed. Have another go!</p>`;
+ h+=`<div class="say"><button class="play" data-a="hear" aria-label="Hear the word again">${ICON.spk}</button><div><div class="sent">${sentHTML(w,R.ph!=='ask')}</div><div class="sub"><button class="lk" data-a="slow">Say it slowly</button><button class="lk" data-a="word">Just the word</button></div></div></div>`;
+ if(R.ph==='ask')h+=inputBits(`<div class="acts"><button class="go" data-a="check">Check</button></div>`);
+ else if(R.ph==='ok'){const got=place||R.re?5:10;h+=`<div class="fb ok" role="status"><h3>Spot on! +${got}${R.fx?' · Fixed it! +15':''}</h3><div class="bigw">${w}</div>${R.fx?'<p>You got this word wrong before. Now you know it!</p>':''}</div><div class="acts"><button class="go" data-a="next">Next word</button></div>`}
+ else if(R.ph==='no'){const[ka,kb]=lcs(norm(R.last),norm(w));const mine=[...R.last].map((c,i)=>ka[i]?c:`<span class="x1">${c}</span>`).join('');const right=[...w].map((c,i)=>kb[i]?c:`<span class="h1">${c}</span>`).join('');
+  h+=`<div class="fb no" role="status"><h3>Not quite</h3><div class="cmp"><span>You wrote</span><span class="w">${mine}</span><span>Correct</span><span class="w">${right}</span></div>`;const hh=(R.hab||[]).find(x=>x!=='other');if(hh){const hn=(habCounts().find(e=>e[0]===hh)||[0,0])[1];h+=`<p class="slip"><b>Spotted it:</b> ${habitTip(hh,w)}${hn>=3?` You've had ${hn} slips like this recently, so you'll get extra practice with them.`:''}</p>`}
+  if(!place)h+=`<div class="rule"><b>${PI[e.p].n}</b>${PI[e.p].rule}${e.tip?`<p class="tip">${e.tip}</p>`:''}</div>`;
+  h+=`</div><div class="acts"><button class="go" data-a="${place?'next':'copy'}">${place?'Next word':'Now copy it out'}</button></div>`}
+ else{h+=`<p class="copyl">Copy the word carefully, letter by letter.</p><div class="copyw">${w}</div>`;
+  if(R.ph==='copy')h+=inputBits('');
+  else h+=`<div class="fb ok" role="status"><h3>Nicely copied</h3><p>This word will come back${R.re?' in a few days':' at the end of this session'} so you can show you've got it.</p></div><div class="acts"><button class="go" data-a="next">Next word</button></div>`}
+ return h+'</div>'}
+function endHTML(){if(R.kind==='m')return mendHTML();const place=R.mode==='place',st=S.streak;let h=`<div class="endv"><h2>${place?'Starter check done!':R.n&&R.ok===R.n?'Perfect session!':'Session complete!'}</h2><div class="score">${R.ok}/${R.n}</div><p>${place?'words right first time':'words right first time'}${R.ok2?` · ${R.ok2} more in the second chance round`:''}</p>`;
+ if(R.lv1>R.lv0)h+=`<div class="lvup">Level up! You're now a ${LN[R.lv1]}</div>`;
+ h+=`<div class="gain"><span><b>+${R.pts}</b>points this session</span><span><b>${st}</b>day streak${R.sb?` (+${R.sb} bonus)`:''}</span>${R.fixed?`<span><b>${R.fixed}</b>words fixed</span>`:''}</div>`;
+ if(place){const weak=P.filter(p=>{const s=pstat(p.id);return s.n&&s.acc<.6});h+=weak.length?`<p>Training will start with these patterns:</p><div class="chipz">${weak.slice(0,6).map(p=>`<span>${p.n}</span>`).join('')}</div>`:'<p>Great start - training will mix all the patterns.</p>'}
+ else if(R.miss.length)h+=`<p>Words to practise - they'll come back soon:</p><div class="chipz">${R.miss.map(w=>`<span>${w}</span>`).join('')}</div>`;
+ return h+`<button class="go" style="margin-top:26px" data-a="home">Back to home</button></div>`}
+function testHTML(){if(T.i<0)return `<div class="endv"><h2>SATs-style spelling test</h2><ol class="steps"><li>Get a pencil and a piece of paper.</li><li>Write the numbers 1 to 20 down the side.</li><li>Listen to each word and write it next to its number.</li><li>You can hear each word again if you need to.</li><li>At the end, check your answers and mark your own test. Be honest - it helps the trainer help you!</li></ol><button class="go" data-a="ready">I'm ready</button><p><button class="lk" data-a="home">Not now</button></p></div>`;
+ const w=T.q[T.i],last=T.i===T.q.length-1;
+ return `<div class="run"><div class="rt"><button class="x" data-a="tquit" aria-label="Stop">×</button><div class="bar"><i style="width:${Math.round(T.i/T.q.length*100)}%"></i></div></div><p class="num">Spelling ${T.i+1} of ${T.q.length} · write it on your paper</p>
+ <div class="say"><button class="play" data-a="hear" aria-label="Hear the word again">${ICON.spk}</button><div><div class="sent"><b>${T.i+1}.</b> ${sentHTML(w,false)}</div><div class="sub"><button class="lk" data-a="slow">Say it slowly</button><button class="lk" data-a="word">Just the word</button></div></div></div>
+ <div class="acts" style="margin-top:22px"><button class="go" data-a="tnext">${last?'Finished - mark my test':'Next word'}</button></div></div>`}
+function markHTML(){const n=T.m.filter(v=>v!==null).length;return `<div><h2 style="font-size:30px">Mark your test</h2><p style="color:var(--mut)">Compare each word with what you wrote. Tap ✓ if every letter is right, or ✗ if not.</p>${T.q.map((w,i)=>`<div class="mk"><span class="n">${i+1}.</span><span class="w">${w}</span><span class="yn"><button class="y" data-a="mk" data-i="${i}" data-v="1" aria-label="Right" aria-pressed="${T.m[i]===true}">✓</button><button class="n" data-a="mk" data-i="${i}" data-v="0" aria-label="Wrong" aria-pressed="${T.m[i]===false}">✗</button></span></div>`).join('')}
+ <div class="acts" style="margin-top:18px"><button class="go" id="tfin" data-a="tfinish" ${n<T.q.length?'disabled':''}>${n<T.q.length?`Marked ${n} of ${T.q.length}`:'Finish marking'}</button></div></div>`}
+function tendHTML(){const t=S.tests[S.tests.length-1],pv=S.tests[S.tests.length-2];let h=`<div class="endv"><h2>Test complete!</h2><div class="score">${t.s}/${t.n}</div>`;
+ if(pv)h+=`<p>${t.s>pv.s?`That's ${t.s-pv.s} more than last time!`:t.s===pv.s?'The same as last time - keep going!':'A bit lower than last time. The missed words will come back in training.'}</p>`;
+ h+=`<div class="gain"><span><b>+${T.pts}</b>points</span><span><b>${S.streak}</b>day streak</span></div>`;
+ if(t.miss.length)h+=`<p>Words to practise:</p><div class="chipz">${t.miss.map(w=>`<span>${w}</span>`).join('')}</div>`;
+ return h+`<button class="go" style="margin-top:26px" data-a="home">Back to home</button></div>`}
+function parentHTML(){const t=today(),last7=[...Array(7)].map((_,i)=>S.days[add(t,-i)]).filter(Boolean),sess=last7.reduce((a,d)=>a+d.s,0),n7=last7.reduce((a,d)=>a+d.n,0),ok7=last7.reduce((a,d)=>a+d.ok,0),words=Object.keys(M),mast=words.filter(k=>M[k].b>=4).length;
+ const missed=words.filter(k=>M[k].w>0).sort((a,b)=>M[b].w-M[a].w||M[a].r-M[b].r).slice(0,12);
+ let h=`<button class="lk" data-a="home">← Back to the trainer</button><h2 style="font-size:30px;margin-top:6px">Grown-ups' view</h2><button class="btn blue" data-a="report">Copy progress report for Claude</button><p class="note" id="rnote">Once a week, paste this into your chat with Claude so the trainer can be tuned to his mistakes.</p><textarea id="rtxt" hidden readonly aria-label="Progress report"></textarea>
+ <div class="tiles"><div class="tile"><b>${streakNow()}</b><span>day streak (best ${S.best})</span></div><div class="tile"><b>${sess}</b><span>sessions in the last 7 days</span></div><div class="tile"><b>${n7?Math.round(ok7/n7*100)+'%':'-'}</b><span>right first time, last 7 days</span></div><div class="tile"><b>${words.length}</b><span>of ${Object.keys(W).length} words practised</span></div><div class="tile"><b>${mast}</b><span>words mastered (right 4+ times in a row, spaced out)</span></div></div>
+ <p class="note">${cloud?'Progress is saved to your Claude account, so it carries across devices signed in as you.':'Progress is saved on this device only. Sign in to Claude on this device to save it to your account.'}</p>`;
+ h+=`<section class="card" style="margin-top:16px"><h2>Patterns</h2><table class="stack"><thead><tr><th>Pattern</th><th>Words tried</th><th>Right first time</th><th>Status</th></tr></thead><tbody>${P.map(p=>{const s=pstat(p.id),[c,l]=status(s);return `<tr><td data-l="Pattern">${p.n}</td><td data-l="Words tried">${s.seen} of ${s.tot}</td><td data-l="Right first time">${s.n?Math.round(s.acc*100)+'%':'-'}</td><td data-l="Status"><span class="tag t${c}">${l}</span></td></tr>`}).join('')}</tbody></table></section>`;
+ h+=`<section class="card"><h2>Maths topics</h2><table class="stack"><thead><tr><th>Topic</th><th>Level</th><th>Questions</th><th>Right first time</th><th>Status</th></tr></thead><tbody>${TP.map(x=>{const s=mstat(x.id),[c,l]=status(s);return `<tr><td data-l="Topic">${x.n}</td><td data-l="Level">${mlev(x.id)} of 3</td><td data-l="Questions">${s.n}</td><td data-l="Right first time">${s.n?Math.round(s.acc*100)+'%':'-'}</td><td data-l="Status"><span class="tag t${c}">${l}</span></td></tr>`}).join('')}</tbody></table></section>`;
+ const hc2=habCounts(),sc3=slipCounts();h+=`<section class="card"><h2>Habits and slips (last 3 weeks)</h2>${hc2.length||sc3.length?`<table class="stack"><thead><tr><th>Subject</th><th>Habit</th><th>Times</th><th>Recent examples</th></tr></thead><tbody>${hc2.map(([k,n])=>`<tr><td data-l="Subject">Spelling</td><td data-l="Habit">${HB[k]}</td><td data-l="Times">${n}</td><td data-l="Recent examples">${S.er.filter(e=>e.h.includes(k)).slice(-3).map(e=>`${e.w} → ${esc(e.a)}`).join(', ')}</td></tr>`).join('')}${sc3.map(([k,n])=>`<tr><td data-l="Subject">Maths</td><td data-l="Habit">${MSL[k][0]}</td><td data-l="Times">${n}</td><td data-l="Recent examples">${S.mer.filter(e=>e.s===k).slice(-2).map(e=>`${esc(e.q)} ${esc(e.c)} (typed ${esc(e.a)})`).join('; ')}</td></tr>`).join('')}</tbody></table>`:'<p>Nothing spotted yet.</p>'}</section>`;
+ h+=`<section class="card"><h2>Most-missed words</h2>${missed.length?`<table class="stack"><thead><tr><th>Word</th><th>Right</th><th>Wrong</th><th>Next review</th></tr></thead><tbody>${missed.map(k=>`<tr><td data-l="Word"><b>${k}</b></td><td data-l="Right">${M[k].r}</td><td data-l="Wrong">${M[k].w}</td><td data-l="Next review">${M[k].d<=t?'Due now':nice(M[k].d)}</td></tr>`).join('')}</tbody></table>`:'<p>None yet.</p>'}</section>`;
+ h+=`<section class="card"><h2>Weekly tests</h2><p><b>Spelling</b></p>${S.tests.length?S.tests.slice(-8).map(x=>`<div class="tb"><span>${nice(x.d)}</span><div class="pbar"><i style="width:${Math.round(x.s/x.n*100)}%"></i></div><b>${x.s}/${x.n}</b></div>`).join(''):'<p>No tests yet.</p>'}<p><b>Maths mini-paper</b></p>${S.mtests.length?S.mtests.slice(-8).map(x=>`<div class="tb"><span>${nice(x.d)}</span><div class="pbar"><i style="width:${Math.round(x.s/x.n*100)}%"></i></div><b>${x.s}/${x.n}</b></div>`).join(''):'<p>No mini-papers yet.</p>'}</section>`;
+ h+=`<section class="card"><h2>Settings</h2><div class="set">
+ <label>Name on the home screen<input id="nm" value="${esc(S.name)}" maxlength="20" autocomplete="off"></label>
+ ${window.claude?` <label>Voice<select id="vc"><option value="device" ${S.set.voice==='device'?'selected':''}>British voice on this device</option><option value="claude" ${S.set.voice==='claude'?'selected':''}>Claude voice</option></select></label>
+ <p class="note">${V?`British voice found: ${esc(V.name)}.`:'No British voice found on this device, so the Claude voice is used if available.'} <button class="lk" data-a="tvoice">Test the voice</button></p>`:`<p class="note">${V?`Voice: ${esc(V.name)} (British).`:'No British voice found on this device, so another English voice is used.'} <button class="lk" data-a="tvoice">Test the voice</button></p>`}
+ <label>Words per training session<select id="per">${[8,12,16].map(n=>`<option ${S.set.per===n?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label>Sound effects<select id="sfx"><option value="1" ${S.set.fx?'selected':''}>On</option><option value="0" ${S.set.fx?'':'selected'}>Off</option></select></label>
+ </div>${S.carried?`<p class="note">${S.carried} points were carried over from an older version.</p>`:`<div class="set"><label>Points from an older version (one-off)<input id="carry" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="e.g. 284"></label></div><p class="note" id="carrynote">Type the points shown on the old version, then tap the button. This can only be done once.</p><button class="btn" data-a="carry">Add these points</button> `}<button class="btn" data-a="reset">Reset all progress</button></section>`;
+ return h}
+function render(){topEl.hidden=!(scr==='home');if(!topEl.hidden)topEl.innerHTML=topHTML();
+ app.innerHTML=scr==='home'?homeHTML():scr==='run'?runHTML():scr==='end'?endHTML():scr==='test'?testHTML():scr==='mark'?markHTML():scr==='tend'?tendHTML():parentHTML();
+ if(scr==='home')bindGate()}
+function paintAns(){const a=$('#ans');if(a)a.innerHTML=ansHTML();const e=$('#err');if(e)e.textContent=R.err||''}
+
+/* ---------- actions ---------- */
+function startRun(mode){hush();const q=mode==='place'?placeWords():sessionWords();R={mode,q,i:0,ph:'ask',typed:'',last:'',err:'',pts:0,ok:0,ok2:0,n:0,miss:[],retry:[],re:false,fixed:0,fx:false,lv0:lvl(S.points)};scr='run';render();window.scrollTo(0,0);sayWord(q[0])}
+function check(){if(R.kind==='m')return mcheck();const w=R.q[R.i];if(!R.typed){R.err='Type the word first.';paintAns();const a=$('#ans');if(a){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}return}
+ const ok=norm(R.typed)===norm(w);R.last=R.typed;R.fx=false;
+ if(R.mode==='place'){grade(w,ok,true);R.n++;if(ok){R.ok++;addPts(5)}else R.miss.push(w)}
+ else if(R.re){if(ok){R.ok2++;addPts(5)}}
+ else{const was=M[w]&&M[w].lw;const fixed=ok&&was&&was<today();grade(w,ok);R.n++;if(ok){R.ok++;addPts(10);if(fixed){addPts(15);R.fixed++;R.fx=true}}else{R.miss.push(w);R.retry.push(w)}}
+ R.hab=[];if(!ok){R.hab=habits(norm(R.typed),w);if(!R.re)S.er.push({d:today(),w,a:R.typed,h:R.hab})}R.ph=ok?'ok':'no';fx(ok?'ok':'no');save();render();$('#live').textContent=ok?'Correct':'Not quite. The correct spelling is '+w}
+function next(){if(R.kind==='m')return mnext();hush();R.i++;R.typed='';R.err='';R.ph='ask';
+ if(R.i>=R.q.length){if(R.mode==='train'&&!R.re&&R.retry.length){R.q=shuf(R.retry.slice());R.i=0;R.re=true}else return finish()}
+ render();sayWord(R.q[R.i])}
+function finish(){hush();const t=today();
+ if(R.mode==='place'||R.mode==='mplace'){if(R.mode==='place')S.placed=true;else S.mplaced=true;addPts(30)}else{addPts(20);if(!R.miss.length&&R.n)addPts(30)}
+ const first=!S.days[t];bump();R.sb=first?5*Math.min(S.streak,10):0;addPts(R.sb);const d=S.days[t]||{s:0,n:0,ok:0};d.s++;d.n+=R.n;d.ok+=R.ok;S.days[t]=d;
+ R.lv1=lvl(S.points);save();scr='end';render();window.scrollTo(0,0);fx(R.lv1>R.lv0?'up':'done')}
+function key(k){if(scr!=='run'||!R)return;if(R.kind==='m')return mkey(k);
+ if(R.ph==='ask'||R.ph==='copy'){
+  if(k==='enter'){if(R.ph==='ask')check();return}
+  if(k==='back')R.typed=R.typed.slice(0,-1);else if(/^[a-z']$/.test(k)){if(R.typed.length<24)R.typed+=k}else return;
+  R.err='';
+  if(R.ph==='copy'&&norm(R.typed)===norm(R.q[R.i])){R.ph='copied';fx('ok');render();return}
+  paintAns()}
+ else if(k==='enter'){if(R.ph==='no'&&R.mode!=='place'){R.ph='copy';R.typed='';render()}else next()}}
+function startTest(){hush();T={q:testWords(),i:-1,m:[],pts:0};scr='test';render();window.scrollTo(0,0)}
+function tnext(){hush();T.i++;if(T.i>=T.q.length){T.m=T.q.map(()=>null);scr='mark';render();window.scrollTo(0,0);return}render();sayWord(T.q[T.i])}
+function finishTest(){const t=today();let s=0;T.q.forEach((w,i)=>{const ok=T.m[i]===true;if(ok)s++;grade(w,ok)});const p0=S.points;addPts(3*s+20);bump();
+ const d=S.days[t]||{s:0,n:0,ok:0};d.s++;d.n+=T.q.length;d.ok+=s;S.days[t]=d;S.tests.push({d:t,s,n:T.q.length,miss:T.q.filter((w,i)=>T.m[i]!==true)});T.pts=S.points-p0;save();scr='tend';render();window.scrollTo(0,0);fx('done')}
+function dialog(html){ov.innerHTML=`<div class="box">${html}</div>`;ov.hidden=false;const b=ov.querySelector('button');if(b)b.focus()}
+function home(){hush();clearInterval(tick);R=null;T=null;ov.hidden=true;maybeAdopt();scr='home';render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const kb=e.target.closest('[data-k]');if(kb){key(kb.dataset.k);return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='place'||a==='train')startRun(a);
+ else if(a==='test')startTest();
+ else if(a==='mplace'||a==='mtrain'||a==='mtest')startM(a);
+ else if(a==='skip')mcheck(true);
+ else if(a==='hear')sayWord(scr==='run'?R.q[R.i]:T.q[T.i]);
+ else if(a==='slow')sayWord(scr==='run'?R.q[R.i]:T.q[T.i],true);
+ else if(a==='word')say(scr==='run'?R.q[R.i]:T.q[T.i],true);
+ else if(a==='check')check();
+ else if(a==='next')next();
+ else if(a==='copy'){R.ph='copy';R.typed='';render()}
+ else if(a==='kbon'){kbOn=true;render()}
+ else if(a==='quit')dialog(`<h2>Stop training?</h2><p>Your points so far are kept, but only finished sessions count towards your streak.</p><div class="acts"><button class="go" data-a="keep">Keep going</button><button class="btn" data-a="home">Stop</button></div>`);
+ else if(a==='tquit')dialog(`<h2>Stop the test?</h2><p>This test won't be saved.</p><div class="acts"><button class="go" data-a="keep">Keep going</button><button class="btn" data-a="home">Stop</button></div>`);
+ else if(a==='keep')ov.hidden=true;
+ else if(a==='home')home();
+ else if(a==='ready'){T.i=0;render();sayWord(T.q[0])}
+ else if(a==='tnext')tnext();
+ else if(a==='mk'){const i=+b.dataset.i;T.m[i]=b.dataset.v==='1';b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fx('tap');const n=T.m.filter(v=>v!==null).length,f=$('#tfin');f.disabled=n<T.q.length;f.textContent=n<T.q.length?`Marked ${n} of ${T.q.length}`:'Finish marking'}
+ else if(a==='tfinish')finishTest();
+ else if(a==='report'){const txt=report(),ta=$('#rtxt'),nt=$('#rnote'),manual=()=>{nt.textContent='Select all the text below, copy it, then paste it into your chat with Claude.'};ta.value=txt;ta.hidden=false;ta.focus();ta.select();try{navigator.clipboard.writeText(txt).then(()=>{nt.textContent='Copied! Paste it into your chat with Claude.'},manual)}catch(e){manual()}}
+ else if(a==='tvoice')say('Here is how your spelling words will sound. The word is necessary.');
+ else if(a==='carry'){const n=parseInt(($('#carry')||{}).value,10),nt=$('#carrynote');if(S.carried)return;if(!(n>0&&n<=20000)){if(nt)nt.textContent='Please type a number between 1 and 20000.';return}S.points+=n;S.carried=n;save();fx('ok');render()}
+ else if(a==='reset')dialog(`<h2>Reset all progress?</h2><p>This clears every word, point, streak and test. It can't be undone.</p><div class="acts"><button class="go" data-a="keep">Cancel</button><button class="btn" data-a="doreset">Reset</button></div>`);
+ else if(a==='doreset'){const nm=S.name,st=S.set;S=fresh();S.name=nm;S.set=st;M={};save();ov.hidden=true;render()}
+});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='nm')S.name=e.target.value.trim().slice(0,20);else if(id==='vc')S.set.voice=e.target.value;else if(id==='per')S.set.per=+e.target.value;else if(id==='sfx')S.set.fx=e.target.value==='1';else return;save()});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(!ov.hidden){if(e.key==='Escape')ov.hidden=true;return}
+ const tg=e.target;if(tg.matches&&tg.matches('input,select,textarea'))return;if((e.key==='Enter'||e.key===' ')&&tg.closest&&tg.closest('button'))return;
+ if(scr==='run'){let k=null;if(e.key==='Backspace')k='back';else if(e.key==='Enter')k='enter';else if(e.key.length===1){const c=e.key.toLowerCase().replace(/[’‘]/,"'");if(R&&R.kind==='m'?/^[0-9./ ]$/.test(c):/^[a-z']$/.test(c))k=c}if(k){e.preventDefault();key(k)}}
+ else if(scr==='test'&&e.key==='Enter'&&T.i>=0){e.preventDefault();tnext()}});
+function bindGate(){const g=$('#gate');if(!g)return;let tm=null;const stop=()=>{clearTimeout(tm);g.classList.remove('hold')};
+ g.addEventListener('pointerdown',ev=>{ev.preventDefault();g.classList.add('hold');tm=setTimeout(()=>{stop();hush();scr='parent';render();window.scrollTo(0,0)},1200)});
+ ['pointerup','pointerleave','pointercancel'].forEach(t=>g.addEventListener(t,stop));g.addEventListener('contextmenu',ev=>ev.preventDefault())}
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-k]'))e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+render();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>

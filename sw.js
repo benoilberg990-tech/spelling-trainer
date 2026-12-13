@@ -1,6 +1,6 @@
 // Keeps the app working offline. When online, it always fetches the latest version first.
-const CACHE='spelling-v2';
-const CORE=['./','index.html','app.js','words.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png',
+const CACHE='sats-v3';
+const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png',
   'fonts/lexend-400.woff2','fonts/lexend-500.woff2','fonts/lexend-600.woff2','fonts/lexend-700.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
